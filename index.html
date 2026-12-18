@@ -1,0 +1,3251 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="narrative">
+<meta name="design-style" content="vitals">
+<title>Year 13 Computer Science: Paper 1 Skills &amp; Knowledge Revision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+
+  /* Vitals Page and Surfaces */
+  --background: #ffffff;
+  --surface-container-low: #f1f7f8;
+  --surface-container: #e3f1f3;
+  --surface-container-high: #d5e9ec;
+
+  /* Text */
+  --on-surface: #1b2b33;
+  --on-surface-variant: #46585f;
+
+  /* Rules */
+  --outline: #7b9198;
+  --outline-variant: #d5e3e5;
+
+  /* Accents */
+  --primary: #0f7c8a;
+  --primary-hover: #0b636f;
+  --on-primary: #ffffff;
+  --primary-container: #e3f1f3;
+  --on-primary-container: #0a5560;
+  --secondary: #1d5e3a;
+  --tertiary: #2e7d4f;
+  --error: #b3261e;
+  --on-error: #ffffff;
+
+  /* Data series */
+  --data-1: #0f7c8a;
+  --data-2: #2e7d4f;
+  --data-3: #b86e00;
+  --data-4: #5c5fb0;
+  --data-context: #b8c7ca;
+
+  /* Fonts */
+  --font-headline: 'Figtree', sans-serif;
+  --font-body: 'Atkinson Hyperlegible', sans-serif;
+  --font-label: 'Figtree', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  /* Shape */
+  --rounded: 0.625rem;
+  --rounded-lg: 0.875rem;
+  --rounded-full: 9999px;
+
+  /* Style effects */
+  --top-bar: 6px solid var(--primary);
+  --status-bar-width: 4px;
+  --card-border: 1px solid var(--outline-variant);
+  --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+
+  /* Shared semantic & focus tokens */
+  --positive: #2e7d4f;
+  --warning: #b86e00;
+  --focus: var(--primary);
+
+  /* Narrative Type Scale */
+  --display-size: clamp(2.25rem, 1.4rem + 3vw, 3.35rem);
+  --headline-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.05rem);
+  --subhead-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.35rem);
+  --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+  --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+  /* Spacing scale (4pt base) */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+
+.page-shell {
+  border-top: var(--top-bar);
+  background: var(--background);
+  min-height: 100vh;
+}
+
+.page-grid {
+  display: grid;
+  gap: var(--space-xl);
+  padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+  max-width: 1100px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Focus accessibility */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Typography */
+.kicker {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--on-surface-variant);
+  margin: 0 0 var(--space-xs) 0;
+}
+
+.title {
+  font-family: var(--font-headline);
+  font-weight: 800;
+  font-size: var(--display-size);
+  letter-spacing: -0.015em;
+  line-height: 1.08;
+  color: var(--on-surface);
+  margin: 0;
+}
+
+.section-title {
+  font-family: var(--font-headline);
+  font-weight: 800;
+  font-size: var(--headline-size);
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  color: var(--on-surface);
+  margin: 0;
+}
+
+.subhead {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--subhead-size);
+  line-height: 1.25;
+  color: var(--on-surface);
+  margin: 0 0 var(--space-sm) 0;
+}
+
+.lede {
+  font-size: 1.08em;
+  line-height: 1.6;
+  color: var(--on-surface-variant);
+  max-width: 65ch;
+  margin: var(--space-sm) 0 0 0;
+}
+
+.prose {
+  max-width: 65ch;
+  margin: 0;
+}
+
+.prose-list {
+  max-width: 65ch;
+  margin: var(--space-sm) 0 0 0;
+  padding-left: var(--space-lg);
+  display: grid;
+  gap: var(--space-xs);
+}
+
+code, .mono {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: var(--surface-container-low);
+  padding: 0.1em 0.35em;
+  border-radius: calc(var(--rounded) * 0.5);
+  color: var(--on-surface);
+}
+
+.code-block {
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-left: var(--status-bar-width) solid var(--primary);
+  border-radius: var(--rounded);
+  padding: var(--space-md) var(--space-lg);
+  overflow-x: auto;
+  white-space: pre;
+  margin: var(--space-sm) 0 0 0;
+  color: var(--on-surface);
+}
+
+/* Status cards & reassurance chips */
+.status-card {
+  background: var(--background);
+  border: var(--card-border);
+  border-left: var(--status-bar-width) solid var(--primary);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+}
+.status-card[data-status="ok"] { border-left-color: var(--tertiary); }
+.status-card[data-status="watch"] { border-left-color: var(--data-3); }
+.status-card[data-status="alert"] { border-left-color: var(--error); }
+
+.callout-info {
+  background: var(--primary-container);
+  border: var(--card-border);
+  border-left: var(--status-bar-width) solid var(--primary);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+  color: var(--on-primary-container);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--label-size);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded-full);
+  background: var(--surface-container-low);
+  color: var(--on-surface-variant);
+  white-space: nowrap;
+}
+.chip[data-status="ok"] {
+  background: color-mix(in srgb, var(--tertiary) 14%, var(--background));
+  color: var(--secondary);
+}
+.chip[data-status="info"] {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+.chip[data-status="watch"] {
+  background: color-mix(in srgb, var(--data-3) 14%, var(--background));
+  color: var(--on-surface);
+}
+.chip[data-status="alert"] {
+  background: color-mix(in srgb, var(--error) 10%, var(--background));
+  color: var(--error);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--rounded);
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 0.97rem;
+  line-height: 1.2;
+  cursor: pointer;
+  border: 1px solid var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
+  transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+  text-decoration: none;
+}
+.btn:hover:not(:disabled) { background: var(--primary-hover); }
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn--secondary {
+  background: var(--background);
+  color: var(--primary);
+  border: 1px solid var(--primary);
+}
+.btn--secondary:hover:not(:disabled) {
+  background: var(--surface-container-low);
+}
+
+.btn--subtle {
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  border: 1px solid var(--outline-variant);
+}
+.btn--subtle:hover:not(:disabled) {
+  background: var(--surface-container);
+}
+
+.btn--small {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  font-size: 0.9rem;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+/* Inputs & Labels */
+.field-group {
+  display: grid;
+  gap: var(--space-xs);
+  align-content: start;
+}
+
+.field-label {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--label-size);
+  color: var(--on-surface);
+  letter-spacing: 0.02em;
+}
+
+.input, .select, .textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--outline);
+  border-radius: var(--rounded);
+  background: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  transition: border-color var(--dur-micro) var(--ease-out);
+}
+.select {
+  padding-right: var(--space-xl);
+}
+.input--mono, .textarea--mono {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+}
+.textarea {
+  min-height: 110px;
+  resize: vertical;
+  line-height: 1.5;
+}
+.input:focus, .select:focus, .textarea:focus {
+  border-color: var(--primary);
+}
+
+.control-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  align-items: end;
+}
+
+/* Header & Overview Panel */
+.hero-header {
+  display: grid;
+  gap: var(--space-md);
+  padding-bottom: var(--space-lg);
+  border-bottom: var(--card-border);
+}
+
+.overview-panel {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.summary-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: var(--space-md);
+}
+
+.metric-value {
+  font-family: var(--font-headline);
+  font-weight: 800;
+  font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.1rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  color: var(--on-surface);
+  margin: var(--space-xs) 0;
+}
+
+.metric-caption {
+  font-size: 0.92rem;
+  color: var(--on-surface-variant);
+  margin: 0;
+}
+
+/* Target Range Readiness Bar (Vitals Treatment 5) */
+.readiness-meter-wrap {
+  background: var(--background);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.readiness-meter-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-sm);
+}
+
+.readiness-svg {
+  width: 100%;
+  height: 54px;
+  display: block;
+}
+
+.range-band {
+  fill: var(--tertiary);
+  fill-opacity: 0.14;
+  stroke: none;
+}
+
+/* Chunk Navigation Map */
+.chunk-map-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: var(--space-md);
+}
+
+.theme-box {
+  background: var(--background);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  display: grid;
+  gap: var(--space-sm);
+  align-content: start;
+}
+
+.chunk-nav-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--background);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--on-surface);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.chunk-nav-btn:hover {
+  background: var(--surface-container-low);
+}
+.chunk-nav-btn[aria-current="step"] {
+  background: var(--surface-container);
+  border-color: var(--primary);
+  font-weight: 700;
+}
+
+.chunk-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  border-radius: var(--rounded);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.chunk-nav-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+.chunk-nav-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dot-status {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--rounded-full);
+  flex-shrink: 0;
+  background: var(--data-context);
+}
+.dot-status[data-status="watch"] { background: var(--data-3); }
+.dot-status[data-status="ok"] { background: var(--tertiary); }
+
+/* Focus Mode Bar */
+.focus-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  padding-top: var(--space-sm);
+  border-top: var(--card-border);
+}
+
+/* Chunk Article Anatomy */
+.chunks-stream {
+  display: grid;
+  gap: var(--space-2xl);
+}
+
+.chunk-card {
+  background: var(--background);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  box-shadow: var(--card-lift);
+  overflow: hidden;
+  transition: opacity var(--dur-short) var(--ease-out);
+}
+.chunk-card.is-hidden-focus {
+  display: none;
+}
+
+.chunk-header {
+  background: var(--surface-container-low);
+  padding: var(--space-lg);
+  border-bottom: var(--card-border);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-md);
+}
+
+.chunk-header-main {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.chunk-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.chunk-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.chunk-body {
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-xl);
+}
+.chunk-card.is-collapsed .chunk-body {
+  display: none;
+}
+
+.step-band {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.step-heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--subhead-size);
+  color: var(--on-surface);
+  margin: 0;
+}
+
+.step-pill {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.2em 0.6em;
+  border-radius: var(--rounded);
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+/* Container query two-column split for skill rules and labs */
+.lab-container {
+  container-type: inline-size;
+}
+
+.split-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+@container (min-width: 680px) {
+  .split-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .split-grid--wide {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  }
+}
+
+.lab-panel {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-md);
+}
+
+/* Tables */
+.data-table-wrap {
+  overflow-x: auto;
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  background: var(--background);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.data-table th {
+  background: var(--surface-container-low);
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--on-surface-variant);
+  text-align: left;
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: var(--card-border);
+}
+.data-table td {
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: 1px solid var(--outline-variant);
+  font-variant-numeric: tabular-nums;
+}
+.data-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* Quiz / Self-Test Styling */
+.quiz-stack {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.question-box {
+  background: var(--background);
+  border: var(--card-border);
+  border-left: var(--status-bar-width) solid var(--outline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-md);
+}
+.question-box[data-state="correct"] { border-left-color: var(--tertiary); }
+.question-box[data-state="try"] { border-left-color: var(--data-3); }
+
+.question-prompt {
+  font-weight: 700;
+  color: var(--on-surface);
+  margin: 0;
+  max-width: 65ch;
+}
+
+.options-list {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.option-label {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  background: var(--background);
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.option-label:hover {
+  background: var(--surface-container-low);
+}
+.option-label input[type="radio"] {
+  margin-top: 0.25rem;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary);
+  flex-shrink: 0;
+}
+
+.feedback-panel {
+  display: none;
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  border: var(--card-border);
+  border-left: var(--status-bar-width) solid var(--primary);
+  background: var(--surface-container-low);
+  gap: var(--space-xs);
+}
+.feedback-panel.is-visible {
+  display: grid;
+}
+.feedback-panel[data-status="ok"] {
+  border-left-color: var(--tertiary);
+  background: color-mix(in srgb, var(--tertiary) 8%, var(--background));
+}
+.feedback-panel[data-status="watch"] {
+  border-left-color: var(--data-3);
+  background: color-mix(in srgb, var(--data-3) 9%, var(--background));
+}
+.feedback-panel[data-status="info"] {
+  border-left-color: var(--primary);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+
+.feedback-title {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin: 0;
+}
+.feedback-body {
+  margin: 0;
+  max-width: 65ch;
+  font-size: 0.96rem;
+}
+
+/* Specific Interactive Widgets */
+.bit-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  align-items: center;
+}
+
+.bit-cell {
+  width: 34px;
+  height: 40px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--outline);
+  border-radius: calc(var(--rounded) * 0.6);
+  background: var(--background);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 1rem;
+}
+.bit-cell--sign {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border-color: var(--primary);
+}
+.bit-point {
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-size: 1.5rem;
+  color: var(--primary);
+  padding: 0 var(--space-xs);
+}
+
+/* K-Map Grid */
+.kmap-grid {
+  display: grid;
+  grid-template-columns: 72px repeat(4, minmax(48px, 1fr));
+  gap: var(--space-xs);
+  align-items: center;
+}
+.kmap-hdr {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: center;
+  color: var(--on-surface-variant);
+  padding: var(--space-xs);
+}
+.kmap-cell {
+  min-height: 48px;
+  border: 1px solid var(--outline);
+  border-radius: var(--rounded);
+  background: var(--background);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--on-surface);
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.kmap-cell[data-val="1"] {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border-color: var(--primary);
+}
+.kmap-cell.in-loop-1 {
+  box-shadow: inset 0 0 0 3px var(--data-1);
+}
+.kmap-cell.in-loop-2 {
+  box-shadow: inset 0 0 0 3px var(--data-2);
+}
+
+/* SVG diagram boxes */
+.diagram-box {
+  background: var(--background);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  min-height: 220px;
+  display: grid;
+  place-items: center;
+}
+.diagram-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Scheduling Gantt */
+.gantt-row {
+  display: flex;
+  gap: 2px;
+  align-items: stretch;
+  min-height: 46px;
+}
+.gantt-slot {
+  flex: 1 1 0;
+  min-width: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: calc(var(--rounded) * 0.5);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  border: 1px solid var(--outline-variant);
+  background: var(--background);
+  color: var(--on-surface-variant);
+}
+.gantt-slot[data-proc="P1"] {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border-color: var(--primary);
+}
+.gantt-slot[data-proc="P2"] {
+  background: color-mix(in srgb, var(--tertiary) 16%, var(--background));
+  color: var(--secondary);
+  border-color: var(--tertiary);
+}
+.gantt-slot[data-proc="P3"] {
+  background: color-mix(in srgb, var(--data-4) 15%, var(--background));
+  color: var(--on-surface);
+  border-color: var(--data-4);
+}
+.gantt-slot.is-current {
+  box-shadow: 0 0 0 2px var(--on-surface);
+}
+
+/* Hash slots */
+.hash-slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+  gap: var(--space-sm);
+}
+.hash-slot {
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  background: var(--background);
+  padding: var(--space-sm);
+  display: grid;
+  gap: 2px;
+}
+.hash-slot.is-collision {
+  border-color: var(--data-3);
+  border-left: var(--status-bar-width) solid var(--data-3);
+}
+.hash-slot.is-filled {
+  border-left: var(--status-bar-width) solid var(--primary);
+}
+
+/* Chunk Footer Navigation */
+.chunk-footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  padding-top: var(--space-md);
+  border-top: var(--card-border);
+}
+
+/* Page Footer */
+.page-footer {
+  border-top: var(--card-border);
+  padding-top: var(--space-lg);
+  color: var(--on-surface-variant);
+  font-size: 0.92rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+/* Inline spacing toggle for neurodivergent reading comfort */
+body.relaxed-reading .prose,
+body.relaxed-reading .prose-list,
+body.relaxed-reading .question-prompt,
+body.relaxed-reading .feedback-body {
+  line-height: 1.85;
+  letter-spacing: 0.018em;
+}
+
+@media (max-width: 640px) {
+  .page-grid {
+    padding: var(--space-md) var(--space-sm) var(--space-2xl);
+    gap: var(--space-lg);
+  }
+  .chunk-header,
+  .chunk-body,
+  .overview-panel {
+    padding: var(--space-md);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="page-shell">
+<main class="page-grid">
+
+  <!-- Opening Header -->
+  <header class="hero-header">
+    <p class="kicker">Year 13 Computer Science &middot; Paper 1 Core Skills</p>
+    <h1 class="title">Master the core skills behind Paper 1</h1>
+    <p class="lede">
+      Nine bite-sized revision chunks designed for calm, steady progress. Each chunk follows the same three-step rhythm: learn the core rule, test it in an interactive sandbox, then check your understanding with instant feedback.
+    </p>
+  </header>
+
+  <!-- Progress Overview & Chunk Map -->
+  <section class="overview-panel" aria-label="Revision progress and chunk map">
+    <div class="summary-metrics">
+      <div class="status-card" data-status="info">
+        <p class="kicker">Chunks mastered</p>
+        <p class="metric-value" id="metric-mastered">0 / 9</p>
+        <p class="metric-caption" id="metric-mastered-caption">Start with any chunk below</p>
+      </div>
+      <div class="status-card" data-status="ok">
+        <p class="kicker">Skill checks correct</p>
+        <p class="metric-value" id="metric-questions">0 / 18</p>
+        <p class="metric-caption">Instant hints on every question</p>
+      </div>
+      <div class="status-card" data-status="info">
+        <p class="kicker">Estimated pace</p>
+        <p class="metric-value">~4 mins</p>
+        <p class="metric-caption">Per chunk, at your own speed</p>
+      </div>
+    </div>
+
+    <!-- Vitals Target / Reference-Range Band -->
+    <div class="readiness-meter-wrap">
+      <div class="readiness-meter-header">
+        <span class="field-label">Paper 1 skill readiness band (Target zone: 7 to 9 chunks mastered)</span>
+        <span class="chip" id="readiness-chip" data-status="info">Getting started</span>
+      </div>
+      <svg class="readiness-svg" viewBox="0 0 600 54" role="img" aria-label="Skill readiness progress meter with target zone from 7 to 9 chunks">
+        <rect x="0" y="16" width="600" height="16" rx="8" fill="var(--surface-container)"></rect>
+        <!-- Target zone: 7/9 (466px) to 9/9 (600px) -->
+        <rect class="range-band" x="466" y="8" width="134" height="32" rx="6"></rect>
+        <line x1="466" y1="6" x2="466" y2="42" stroke="var(--tertiary)" stroke-width="1.5" stroke-dasharray="4 3"></line>
+        <text x="472" y="14" font-family="Figtree, sans-serif" font-size="10" font-weight="600" fill="var(--secondary)">Target zone (7+ chunks)</text>
+        <rect id="readiness-bar-fill" x="0" y="16" width="0" height="16" rx="8" fill="var(--primary)"></rect>
+        <circle id="readiness-marker" cx="8" cy="24" r="6" fill="var(--primary)"></circle>
+      </svg>
+    </div>
+
+    <!-- Chunk Jump Map -->
+    <div class="chunk-map-grid">
+      <div class="theme-box">
+        <p class="kicker">Theme A &middot; Data, Types &amp; Logic</p>
+        <button type="button" class="chunk-nav-btn" data-jump="1" onclick="jumpToChunk(1)">
+          <span class="chunk-nav-left"><span class="chunk-num">1</span><span class="chunk-nav-title">User-Defined Data Types</span></span>
+          <span class="dot-status" id="dot-1" title="Not started"></span>
+        </button>
+        <button type="button" class="chunk-nav-btn" data-jump="2" onclick="jumpToChunk(2)">
+          <span class="chunk-nav-left"><span class="chunk-num">2</span><span class="chunk-nav-title">Floating-Point Normalisation</span></span>
+          <span class="dot-status" id="dot-2" title="Not started"></span>
+        </button>
+        <button type="button" class="chunk-nav-btn" data-jump="3" onclick="jumpToChunk(3)">
+          <span class="chunk-nav-left"><span class="chunk-num">3</span><span class="chunk-nav-title">SOP &amp; Karnaugh Maps</span></span>
+          <span class="dot-status" id="dot-3" title="Not started"></span>
+        </button>
+      </div>
+
+      <div class="theme-box">
+        <p class="kicker">Theme B &middot; Structures &amp; Files</p>
+        <button type="button" class="chunk-nav-btn" data-jump="4" onclick="jumpToChunk(4)">
+          <span class="chunk-nav-left"><span class="chunk-num">4</span><span class="chunk-nav-title">Binary Trees &amp; Recursion</span></span>
+          <span class="dot-status" id="dot-4" title="Not started"></span>
+        </button>
+        <button type="button" class="chunk-nav-btn" data-jump="5" onclick="jumpToChunk(5)">
+          <span class="chunk-nav-left"><span class="chunk-num">5</span><span class="chunk-nav-title">Random Files &amp; Hashing</span></span>
+          <span class="dot-status" id="dot-5" title="Not started"></span>
+        </button>
+        <button type="button" class="chunk-nav-btn" data-jump="6" onclick="jumpToChunk(6)">
+          <span class="chunk-nav-left"><span class="chunk-num">6</span><span class="chunk-nav-title">TCP/IP &amp; Packet Switching</span></span>
+          <span class="dot-status" id="dot-6" title="Not started"></span>
+        </button>
+      </div>
+
+      <div class="theme-box">
+        <p class="kicker">Theme C &middot; Systems &amp; Hardware</p>
+        <button type="button" class="chunk-nav-btn" data-jump="7" onclick="jumpToChunk(7)">
+          <span class="chunk-nav-left"><span class="chunk-num">7</span><span class="chunk-nav-title">Multi-Tasking &amp; SRT Scheduling</span></span>
+          <span class="dot-status" id="dot-7" title="Not started"></span>
+        </button>
+        <button type="button" class="chunk-nav-btn" data-jump="8" onclick="jumpToChunk(8)">
+          <span class="chunk-nav-left"><span class="chunk-num">8</span><span class="chunk-nav-title">Segmentation &amp; Thrashing</span></span>
+          <span class="dot-status" id="dot-8" title="Not started"></span>
+        </button>
+        <button type="button" class="chunk-nav-btn" data-jump="9" onclick="jumpToChunk(9)">
+          <span class="chunk-nav-left"><span class="chunk-num">9</span><span class="chunk-nav-title">RISC &amp; Virtual Machines</span></span>
+          <span class="dot-status" id="dot-9" title="Not started"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ND Focus & Reading Comfort Controls -->
+    <div class="focus-toolbar">
+      <div class="btn-row">
+        <button type="button" class="btn btn--secondary btn--small" id="btn-focus-mode" onclick="toggleFocusMode()">
+          Focus mode: Show all chunks
+        </button>
+        <button type="button" class="btn btn--subtle btn--small" id="btn-spacing-mode" onclick="toggleRelaxedReading()">
+          Extra line spacing: Off
+        </button>
+        <button type="button" class="btn btn--subtle btn--small" onclick="collapseMasteredChunks()">
+          Collapse mastered chunks
+        </button>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn--subtle btn--small" onclick="exportProgressReport()">
+          Export revision summary
+        </button>
+        <button type="button" class="btn btn--subtle btn--small" id="btn-reset-all" onclick="resetAllProgress(this)">
+          Reset progress
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Revision Chunks Stream -->
+  <div class="chunks-stream" id="chunks-stream">
+
+    <!-- ==================== CHUNK 1 ==================== -->
+    <section class="chunk-card" id="chunk-1" data-chunk="1" aria-labelledby="chunk-1-title">
+      <div class="chunk-header">
+        <div class="chunk-header-main">
+          <div class="chunk-meta-row">
+            <span class="kicker">Chunk 1 of 9 &middot; Theme A</span>
+            <span class="chip" data-status="info">~4 mins</span>
+            <span class="chip" id="status-chip-1">Not started</span>
+          </div>
+          <h2 class="section-title" id="chunk-1-title">Declaring enumerated and composite data types</h2>
+        </div>
+        <div class="chunk-header-actions">
+          <button type="button" class="btn btn--subtle btn--small" onclick="toggleChunkCollapse(1)" id="collapse-btn-1">Collapse</button>
+        </div>
+      </div>
+
+      <div class="chunk-body">
+        <!-- Step 1: Core Skill -->
+        <div class="step-band lab-container">
+          <h3 class="step-heading"><span class="step-pill">Step 1</span> Core rule</h3>
+          <div class="split-grid">
+            <div class="status-card" data-status="info">
+              <p class="subhead">Enumerated types (fixed list)</p>
+              <p class="prose">
+                Use an <strong>enumerated type</strong> when a field can only take one of a small, fixed set of named values. Values are written as identifiers <strong>without quotation marks</strong>.
+              </p>
+              <pre class="code-block">TYPE Instrument = (Violin, Cello, Flute, Trumpet)</pre>
+            </div>
+            <div class="status-card" data-status="info">
+              <p class="subhead">Composite / Record types (grouped fields)</p>
+              <p class="prose">
+                Use a <strong>composite (record) type</strong> to bundle related fields of different data types under one name. Wrap fields in <code>TYPE &lt;Name&gt;</code> and <code>ENDTYPE</code>.
+              </p>
+              <pre class="code-block">TYPE EquipmentLoan
+    DECLARE ItemCode : STRING
+    DECLARE Kind : Instrument
+    DECLARE DailyFee : REAL
+    DECLARE Returned : BOOLEAN
+ENDTYPE</pre>
+            </div>
+          </div>
+
+          <div class="callout-info">
+            <strong>Watch out for telephone numbers and ID codes:</strong> Always choose <code>STRING</code> for codes with letters, hyphens, or leading zeros (like <code>"07700900123"</code> or <code>"EQ-04"</code>). Using <code>INTEGER</code> strips leading zeros and breaks on letters.
+          </div>
+        </div>
+
+        <!-- Step 2: Interactive Lab -->
+        <div class="step-band lab-container">
+          <h3 class="step-heading"><span class="step-pill">Step 2</span> Build a record type</h3>
+          <div class="lab-panel">
+            <p class="prose">Choose the most appropriate data type for each field in a <strong>School Library Book Loan</strong> record, then inspect the generated pseudocode.</p>
+            <div class="split-grid">
+              <div class="quiz-stack">
+                <div class="field-group">
+                  <label class="field-label" for="c1-isbn">1. Book ISBN / Reference code (e.g. "978-0-14-028333-4")</label>
+                  <select class="select" id="c1-isbn" onchange="updateChunk1Lab()">
+                    <option value="STRING">STRING</option>
+                    <option value="INTEGER">INTEGER</option>
+                    <option value="CHAR">CHAR</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="c1-genre">2. Book category (fixed set: Fiction, Science, History, Art)</label>
+                  <select class="select" id="c1-genre" onchange="updateChunk1Lab()">
+                    <option value="Category">Category (your enumerated type)</option>
+                    <option value="STRING">STRING</option>
+                    <option value="BOOLEAN">BOOLEAN</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="c1-fine">3. Daily overdue fine in pounds (e.g. 0.25)</label>
+                  <select class="select" id="c1-fine" onchange="updateChunk1Lab()">
+                    <option value="INTEGER">INTEGER</option>
+                    <option value="REAL">REAL</option>
+                    <option value="STRING">STRING</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="c1-due">4. Due date (e.g. 14/03/2027)</label>
+                  <select class="select" id="c1-due" onchange="updateChunk1Lab()">
+                    <option value="DATE">DATE</option>
+                    <option value="INTEGER">INTEGER</option>
+                    <option value="BOOLEAN">BOOLEAN</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <p class="field-label">Generated pseudocode preview</p>
+                <pre class="code-block" id="c1-preview"></pre>
+                <div class="status-card" id="c1-lab-feedback" data-status="info" style="margin-top: var(--space-sm);">
+                  <p class="feedback-body" id="c1-lab-msg"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3: Self-Test -->
+        <div class="step-band">
+          <h3 class="step-heading"><span class="step-pill">Step 3</span> Check your skill</h3>
+          <div class="quiz-stack">
+            <div class="question-box" id="qbox-c1q1">
+              <p class="question-prompt">1. Which pseudocode statement correctly declares an enumerated type <code>Season</code> containing Spring, Summer, Autumn, and Winter?</p>
+              <div class="options-list">
+                <label class="option-label"><input type="radio" name="c1q1" value="a"> <code>TYPE Season = ("Spring", "Summer", "Autumn", "Winter")</code></label>
+                <label class="option-label"><input type="radio" name="c1q1" value="b"> <code>TYPE Season = (Spring, Summer, Autumn, Winter)</code></label>
+                <label class="option-label"><input type="radio" name="c1q1" value="c"> <code>DECLARE Season : (Spring, Summer, Autumn, Winter)</code></label>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn--small" onclick="checkMcq(1, 'c1q1')">Check answer</button>
+              </div>
+              <div class="feedback-panel" id="fb-c1q1"></div>
+            </div>
+
+            <div class="question-box" id="qbox-c1q2">
+              <p class="question-prompt">2. A student record stores a UK mobile number such as <code>07700900412</code>. Why should this field be declared as <code>STRING</code> rather than <code>INTEGER</code>?</p>
+              <div class="options-list">
+                <label class="option-label"><input type="radio" name="c1q2" value="a"> <code>INTEGER</code> cannot store negative values or decimals</label>
+                <label class="option-label"><input type="radio" name="c1q2" value="b"> <code>INTEGER</code> removes the leading zero and you do not perform arithmetic on phone numbers</label>
+                <label class="option-label"><input type="radio" name="c1q2" value="c"> <code>STRING</code> uses less memory than <code>INTEGER</code></label>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn--small" onclick="checkMcq(1, 'c1q2')">Check answer</button>
+              </div>
+              <div class="feedback-panel" id="fb-c1q2"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chunk-footer-nav">
+          <span class="chip" id="chunk-footer-status-1">Complete both checks to master this chunk</span>
+          <button type="button" class="btn btn--secondary btn--small" onclick="jumpToChunk(2)">Next: Chunk 2 (Floating-Point)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHUNK 2 ==================== -->
+    <section class="chunk-card" id="chunk-2" data-chunk="2" aria-labelledby="chunk-2-title">
+      <div class="chunk-header">
+        <div class="chunk-header-main">
+          <div class="chunk-meta-row">
+            <span class="kicker">Chunk 2 of 9 &middot; Theme A</span>
+            <span class="chip" data-status="info">~5 mins</span>
+            <span class="chip" id="status-chip-2">Not started</span>
+          </div>
+          <h2 class="section-title" id="chunk-2-title">Normalising binary floating-point numbers</h2>
+        </div>
+        <div class="chunk-header-actions">
+          <button type="button" class="btn btn--subtle btn--small" onclick="toggleChunkCollapse(2)" id="collapse-btn-2">Collapse</button>
+        </div>
+      </div>
+
+      <div class="chunk-body">
+        <div class="step-band lab-container">
+          <h3 class="step-heading"><span class="step-pill">Step 1</span> Core rule</h3>
+          <div class="split-grid">
+            <div class="status-card" data-status="info">
+              <p class="subhead">How normalisation looks</p>
+              <p class="prose">
+                In a two's complement floating-point system (e.g. <strong>10-bit mantissa</strong>, <strong>6-bit exponent</strong>), a number is normalised when its mantissa starts with two <strong>different</strong> bits around the binary point:
+              </p>
+              <ul class="prose-list">
+                <li><strong>Positive normalised:</strong> starts with <code>0.1...</code> (range +0.5 to just under +1).</li>
+                <li><strong>Negative normalised:</strong> starts with <code>1.0...</code> (range &minus;1 to just under &minus;0.5).</li>
+              </ul>
+            </div>
+            <div class="status-card" data-status="info">
+              <p class="subhead">Four-step negative denary method</p>
+              <ol class="prose-list">
+                <li>Write the <strong>positive</strong> number in fixed-point binary with a leading <code>0</code> sign bit.</li>
+                <li>Apply <strong>two's complement</strong> (flip bits and add 1) to make it negative.</li>
+                <li>Shift the binary point so the mantissa starts <code>1.0...</code>.</li>
+                <li>Count shifts for the exponent: <strong>left = positive</strong> exponent, <strong>right = negative</strong> exponent.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-band lab-container">
+          <h3 class="step-heading"><span class="step-pill">Step 2</span> Interactive normalisation stepper</h3>
+          <div class="lab-panel">
+            <div class="control-row">
+              <div class="field-group" style="min-width: 240px;">
+                <label class="field-label" for="c2-preset">Choose a binary value to normalise (10-bit M, 6-bit E)</label>
+                <select class="select" id="c2-preset" onchange="loadChunk2Preset()">
+                  <option value="pos_small">Positive fraction: 0.000101100 (E = 0)</option>
+                  <option value="neg_int">Negative mixed: &minus;13.375 (10010.10100, E = 0)</option>
+                  <option value="pos_large">Positive mixed: +19.625 (010011.1010, E = 0)</option>
+                  <option value="neg_small">Negative fraction: &minus;0.09375 (1.111010000, E = 0)</option>
+                </select>
+              </div>
+              <button type="button" class="btn btn--small" onclick="stepChunk2Shift(-1)">Shift point left (&minus;1 pos, E + 1)</button>
+              <button type="button" class="btn btn--small" onclick="stepChunk2Shift(1)">Shift point right (+1 pos, E &minus; 1)</button>
+              <button type="button" class="btn btn--subtle btn--small" onclick="loadChunk2Preset()">Reset</button>
+            </div>
+
+            <div class="status-card" id="c2-register-box" data-status="info">
+              <p class="field-label">Current 10-bit Mantissa (sign bit shaded) and 6-bit Two's Complement Exponent</p>
+              <div style="display: flex; flex-wrap: wrap; gap: var(--space-lg); align-items: center; margin-top: var(--space-sm);">
+                <div>
+                  <span class="kicker">Mantissa (10 bits)</span>
+                  <div class="bit-strip" id="c2-mantissa-bits"></div>
+                </div>
+                <div>
+                  <span class="kicker">Exponent (6 bits)</span>
+                  <div class="bit-strip" id="c2-exponent-bits"></div>
+                </div>
+              </div>
+              <p class="prose" id="c2-readout" style="margin-top: var(--space-md);"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-band">
+          <h3 class="step-heading"><span class="step-pill">Step 3</span> Check your skill</h3>
+          <div class="quiz-stack">
+            <div class="question-box" id="qbox-c2q1">
+              <p class="question-prompt">1. A system uses a 10-bit mantissa and 6-bit exponent (two's complement). Normalise the binary value <code>0.000110100</code>. Type the 10-bit mantissa and 6-bit exponent separated by a space (e.g. <code>0101000000 111110</code>).</p>
+              <div class="control-row">
+                <div class="field-group" style="flex: 1 1 260px;">
+                  <label class="field-label" for="input-c2q1">Normalised 10-bit Mantissa and 6-bit Exponent</label>
+                  <input type="text" class="input input--mono" id="input-c2q1" placeholder="10 bits, space, 6 bits">
+                </div>
+                <button type="button" class="btn btn--small" onclick="checkTextMatch(2, 'c2q1')">Check answer</button>
+              </div>
+              <div class="feedback-panel" id="fb-c2q1"></div>
+            </div>
+
+            <div class="question-box" id="qbox-c2q2">
+              <p class="question-prompt">2. Convert <code>&minus;11.25</code> into normalised floating-point (10-bit mantissa, 6-bit exponent).</p>
+              <div class="options-list">
+                <label class="option-label"><input type="radio" name="c2q2" value="a"> Mantissa <code>1010011000</code>, Exponent <code>000100</code></label>
+                <label class="option-label"><input type="radio" name="c2q2" value="b"> Mantissa <code>1101001100</code>, Exponent <code>000011</code></label>
+                <label class="option-label"><input type="radio" name="c2q2" value="c"> Mantissa <code>0101101000</code>, Exponent <code>000100</code></label>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn--small" onclick="checkMcq(2, 'c2q2')">Check answer</button>
+              </div>
+              <div class="feedback-panel" id="fb-c2q2"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chunk-footer-nav">
+          <button type="button" class="btn btn--subtle btn--small" onclick="jumpToChunk(1)">Previous: Chunk 1</button>
+          <button type="button" class="btn btn--secondary btn--small" onclick="jumpToChunk(3)">Next: Chunk 3 (K-Maps)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHUNK 3 ==================== -->
+    <section class="chunk-card" id="chunk-3" data-chunk="3" aria-labelledby="chunk-3-title">
+      <div class="chunk-header">
+        <div class="chunk-header-main">
+          <div class="chunk-meta-row">
+            <span class="kicker">Chunk 3 of 9 &middot; Theme A</span>
+            <span class="chip" data-status="info">~5 mins</span>
+            <span class="chip" id="status-chip-3">Not started</span>
+          </div>
+          <h2 class="section-title" id="chunk-3-title">Sum-of-Products and Karnaugh map simplification</h2>
+        </div>
+        <div class="chunk-header-actions">
+          <button type="button" class="btn btn--subtle btn--small" onclick="toggleChunkCollapse(3)" id="collapse-btn-3">Collapse</button>
+        </div>
+      </div>
+
+      <div class="chunk-body">
+        <div class="step-band lab-container">
+          <h3 class="step-heading"><span class="step-pill">Step 1</span> Core rule</h3>
+          <div class="split-grid">
+            <div class="status-card" data-status="info">
+              <p class="subhead">1. Truth table to Sum-of-Products (SOP)</p>
+              <p class="prose">
+                Look only at rows where the output is <strong>1</strong>. For each row, AND all inputs together (writing <code>A'</code> or <code>NOT A</code> when the input is 0, and <code>A</code> when it is 1). Then OR those product terms together.
+              </p>
+            </div>
+            <div class="status-card" data-status="info">
+              <p class="subhead">2. Karnaugh map (K-map) grouping rules</p>
+              <ul class="prose-list">
+                <li>Columns must use <strong>Gray code</strong>: <code>00, 01, 11, 10</code> (never binary <code>10</code> before <code>11</code>).</li>
+                <li>Loop adjacent <code>1</code>s in groups of <strong>1, 2, 4, or 8</strong> (edges wrap around).</li>
+                <li>Make every loop as <strong>large as possible</strong>; overlapping loops are fine.</li>
+                <li>Inside each loop, <strong>drop any variable that changes</strong> between 0 and 1.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-band lab-container">
+          <h3 class="step-heading"><span class="step-pill">Step 2</span> Interactive 3-variable K-map workbench</h3>
+          <div class="lab-panel">
+            <p class="prose">Click any cell in the K-map below to toggle between <code>0</code> and <code>1</code>, or load a preset pattern to see the unsimplified SOP and optimal simplified expression update live.</p>
+            <div class="btn-row">
+              <button type="button" class="btn btn--subtle btn--small" onclick="loadKmapPreset([0,1,0,1,1,1,0,1])">Preset: 5 minterms (group of 4 + pair)</button>
+              <button type="button" class="btn btn--subtle btn--small" onclick="loadKmapPreset([1,0,1,0,1,0,1,0])">Preset: Edge wrap-around</button>
+              <button type="button" class="btn btn--subtle btn--small" onclick="loadKmapPreset([0,1,1,1,0,0,1,0])">Preset: L-shape overlap</button>
+            </div>
+
+            <div class="split-grid">
+              <div>
+                <p class="field-label">K-map (Rows = A, Columns = BC in Gray code)</p>
+                <div class="kmap-grid" id="kmap-grid" role="grid" aria-label="3-variable Karnaugh map">
+                  <div class="kmap-hdr">A \ BC</div>
+                  <div class="kmap-hdr">00</div>
+                  <div class="kmap-hdr">01</div>
+                  <div class="kmap-hdr">11</div>
+                  <div class="kmap-hdr">10</div>
+
+                  <div class="kmap-hdr">A = 0</div>
+                  <button type="button" class="kmap-cell" id="km-0" onclick="toggleKmapCell(0)">0</button>
+                  <button type="button" class="kmap-cell" id="km-1" onclick="toggleKmapCell(1)">0</button>
+                  <button type="button" class="kmap-cell" id="km-3" onclick="toggleKmapCell(3)">0</button>
+                  <button type="button" class="kmap-cell" id="km-2" onclick="toggleKmapCell(2)">0</button>
+
+                  <div class="kmap-hdr">A = 1</div>
+                  <button type="button" class="kmap-cell" id="km-4" onclick="toggleKmapCell(4)">0</button>
+                  <button type="button" class="kmap-cell" id="km-5" onclick="toggleKmapCell(5)">0</button>
+                  <button type="button" class="kmap-cell" id="km-7" onclick="toggleKmapCell(7)">0</button>
+                  <button type="button" class="kmap-cell" id="km-6" onclick="toggleKmapCell(6)">0</button>
+                </div>
+              </div>
+
+              <div class="quiz-stack">
+                <div class="status-card" data-status="info">
+                  <p class="kicker">Unsimplified Sum-of-Products</p>
+                  <p class="mono" id="kmap-unsimplified" style="display: block; white-space: normal; background: transparent; padding: 0;"></p>
+                </div>
+                <div class="status-card" data-status="ok">
+                  <p class="kicker">Simplified SOP &amp; why</p>
+                  <p class="subhead" id="kmap-simplified" style="font-family: var(--font-mono); margin-bottom: var(--space-xs);"></p>
+                  <p class="prose" id="kmap-explanation" style="font-size: 0.95rem;"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-band">
+          <h3 class="step-heading"><span class="step-pill">Step 3</span> Check your skill</h3>
+          <div class="quiz-stack">
+            <div class="question-box" id="qbox-c3q1">
+              <p class="question-prompt">1. Why do K-map columns run <code>00, 01, 11, 10</code> instead of <code>00, 01, 10, 11</code>?</p>
+              <div class="options-list">
+                <label class="option-label"><input type="radio" name="c3q1" value="a"> So adjacent cells differ by only one input bit, allowing changing variables to cancel out</label>
+                <label class="option-label"><input type="radio" name="c3q1" value="b"> Because 11 is larger than 10 in two's complement</label>
+                <label class="option-label"><input type="radio" name="c3q1" value="c"> To separate positive and negative minterms</label>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn--small" onclick="checkMcq(3, 'c3q1')">Check answer</button>
+              </div>
+              <div class="feedback-panel" id="fb-c3q1"></div>
+            </div>
+
+            <div class="question-box" id="qbox-c3q2">
+              <p class="question-prompt">2. A 4-cell loop covers <code>(A=0, BC=00)</code>, <code>(A=0, BC=10)</code>, <code>(A=1, BC=00)</code>, and <code>(A=1, BC=10)</code> (wrapping left-to-right). What single term does this loop simplify to? (Write NOT C as <code>C'</code> or <code>NOT C</code>.)</p>
+              <div class="control-row">
+                <div class="field-group" style="flex: 1 1 240px;">
+                  <label class="field-label" for="input-c3q2">Simplified Boolean term</label>
+                  <input type="text" class="input input--mono" id="input-c3q2" placeholder="e.g. A' or NOT B">
+                </div>
+                <button type="button" class="btn btn--small" onclick="checkTextMatch(3, 'c3q2')">Check answer</button>
+              </div>
+              <div class="feedback-panel" id="fb-c3q2"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chunk-footer-nav">
+          <button type="button" class="btn btn--subtle btn--small" onclick="jumpToChunk(2)">Previous: Chunk 2</button>
+          <button type="button" class="btn btn--secondary btn--small" onclick="jumpToChunk(4)">Next: Chunk 4 (Binary Trees &amp; Recursion)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHUNK 4 ==================== -->
+    <section class="chunk-card" id="chunk-4" data-chunk="4" aria-labelledby="chunk-4-title">
+      <div class="chunk-header">
+        <div class="chunk-header-main">
+          <div class="chunk-meta-row">
+            <span class="kicker">Chunk 4 of 9 &middot; Theme B</span>
+            <span class="chip" data-status="info">~5 mins</span>
+            <span class="chip" id="status-chip-4">Not started</span>
+          </div>
+          <h2 class="section-title" id="chunk-4-title">Binary trees with pointers and recursion</h2>
+        </div>
+        <div class="chunk-header-actions">
+          <button type="button" class="btn btn--subtle btn--small" onclick="toggleChunkCollapse(4)" id="collapse-btn-4">Collapse</button>
+        </div>
+      </div>
+
+      <div class="chunk-body">
+        <div class="step-band lab-container">
+          <h3 class="step-heading"><span class="step-pill">Step 1</span> Core rule</h3>
+          <div class="split-grid">
+            <div class="status-card" data-status="info">
+              <p class="subhead">Binary Search Tree (BST) pointer nodes</p>
+              <p class="prose">
+                Each node stores <code>(LeftPointer, Data, RightPointer)</code>. A null pointer is stored as <code>-1</code>. To insert a value, start at the root: go <strong>left if smaller</strong>, <strong>right if larger</strong>, until you hit <code>-1</code>, then link the new node's index.
+              </p>
+            </div>
+            <div class="status-card" data-status="info">
+              <p class="subhead">What is recursion?</p>
+              <p class="prose">
+                <strong>Recursion</strong> is a subroutine (function or procedure) that calls itself. Every valid recursive algorithm needs a <strong>base case</strong> to stop and a <strong>general case</strong> that moves toward the base case, tracked on the call stack. Other recursive ADTs include <strong>linked lists, stacks, queues, and graphs</strong>.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-band lab-container">
+          <h3 class="step-heading"><span class="step-pill">Step 2</span> Interactive BST builder</h3>
+          <div class="lab-panel">
+            <div class="control-row">
+              <div class="field-group" style="width: 150px;">
+                <label class="field-label" for="c4-val">Integer to insert</label>
+                <input type="number" class="input input--mono" id="c4-val" value="19" min="1" max="99">
+              </div>
+              <button type="button" class="btn btn--small" onclick="insertBstInput()">Insert into tree</button>
+              <button type="button" class="btn btn--secondary btn--small" onclick="stepPresetBst()">Step next demo value</button>
+              <button type="button" class="btn btn--subtle btn--small" onclick="resetBst()">Reset tree</button>
+            </div>
+            <p class="prose" id="c4-trace" style="font-size: 0.96rem;"></p>
+
+            <div class="split-grid">
+              <div class="diagram-box">
+                <svg class="diagram-svg" id="c4-svg" viewBox="0 0 420 230" role="img" aria-label="Binary Search Tree diagram"></svg>
+              </div>
+              <div class="data-table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Index</th>
+                      <th>Left Pointer</th>
+                      <th>Data</th>
+                      <th>Right Pointer</th>
+                    </tr>
+                  </thead>
+                  <tbody id="c4-table-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-band">
+          <h3 class="step-heading"><span class="step-pill">Step 3</span> Check your skill</h3>
+          <div class="quiz-stack">
+            <div class="question-box" id="qbox-c4q1">
+              <p class="question-prompt">1. A BST has root node <code>28</code> at index 0, <code>14</code> at index 1, and <code>42</code> at index 2. Where will <code>19</code> be linked when inserted next at index 3?</p>
+              <div class="options-list">
+                <label class="option-label"><input type="radio" name="c4q1" value="a"> Left pointer of node <code>14</code> (index 1)</label>
+                <label class="option-label"><input type="radio" name="c4q1" value="b"> Right pointer of node <code>14</code> (index 1)</label>
+                <label class="option-label"><input type="radio" name="c4q1" value="c"> Left pointer of node <code>42</code> (index 2)</label>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn--small" onclick="checkMcq(4, 'c4q1')">Check answer</button>
+              </div>
+              <div class="feedback-panel" id="fb-c4q1"></div>
+            </div>
+
+            <div class="question-box" id="qbox-c4q2">
+              <p class="question-prompt">2. Which two features must every working recursive algorithm have? (Plus: name one ADT other than a binary tree that can be implemented recursively.)</p>
+              <div class="options-list">
+                <label class="option-label"><input type="radio" name="c4q2" value="a"> A base case (stopping condition) and a general case calling itself; e.g. Linked List or Stack</label>
+                <label class="option-label"><input type="radio" name="c4q2" value="b"> A FOR loop and an array; e.g. Hash Table</label>
+                <label class="option-label"><input type="radio" name="c4q2" value="c"> Two global variables and a WHILE loop; e.g. Record</label>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn--small" onclick="checkMcq(4, 'c4q2')">Check answer</button>
+              </div>
+              <div class="feedback-panel" id="fb-c4q2"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chunk-footer-nav">
+          <button type="button" class="btn btn--subtle btn--small" onclick="jumpToChunk(3)">Previous: Chunk 3</button>
+          <button type="button" class="btn btn--secondary btn--small" onclick="jumpToChunk(5)">Next: Chunk 5 (Random Files &amp; Hashing)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHUNK 5 ==================== -->
+    <section class="chunk-card" id="chunk-5" data-chunk="5" aria-labelledby="chunk-5-title">
+      <div class="chunk-header">
+        <div class="chunk-header-main">
+          <div class="chunk-meta-row">
+            <span class="kicker">Chunk 5 of 9 &middot; Theme B</span>
+            <span class="chip" data-status="info">~5 mins</span>
+            <span class="chip" id="status-chip-5">Not started</span>
+          </div>
+          <h2 class="section-title" id="chunk-5-title">Random file access, hashing, and file pseudocode</h2>
+        </div>
+        <div class="chunk-header-actions">
+          <button type="button" class="btn btn--subtle btn--small" onclick="toggleChunkCollapse(5)" id="collapse-btn-5">Collapse</button>
+        </div>
+      </div>
+
+      <div class="chunk-body">
+        <div class="step-band lab-container">
+          <h3 class="step-heading"><span class="step-pill">Step 1</span> Core rule</h3>
+          <div class="split-grid">
+            <div class="status-card" data-status="info">
+              <p class="subhead">Random files &amp; hashing</p>
+              <p class="prose">
+                In a <strong>random (direct) file</strong>, records sit at disk addresses calculated from a key field via a <strong>hashing algorithm</strong> (no sequential scanning needed). Common uses: DBMS, airline booking, point-of-sale lookup, or bank account lookup.
+              </p>
+              <p class="prose" style="margin-top: var(--space-sm);">
+                If two keys hash to the same slot (a <strong>collision</strong>), resolve it via <strong>linear probing</strong> (check next free slot) or <strong>chaining / an overflow area</strong>.
+              </p>
+            </div>
+            <div class="status-card" data-status="info">
+              <p class="subhead">Random file pseudocode commands</p>
+              <pre class="code-block">OPENFILE "Library.dat" FOR RANDOM
+SEEK "Library.dat", Location
+GETRECORD "Library.dat", BookTitle
+PUTRECORD "Library.dat", BookTitle
+CLOSEFILE "Library.dat"</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-band lab-container">
+          <h3 class="step-heading"><span class="step-pill">Step 2</span> Live hash collision &amp; resolution lab</h3>
+          <div class="lab-panel">
+            <div class="control-row">
+              <div class="field-group" style="width: 160px;">
+                <label class="field-label" for="c5-key">Member ID key (integer)</label>
+                <input type="number" class="input input--mono" id="c5-key" value="314" min="1" max="9999">
+              </div>
+              <div class="field-group" style="min-width: 210px;">
+                <label class="field-label" for="c5-mode">Collision strategy</label>
+                <select class="select" id="c5-mode" onchange="renderHashTable()">
+                  <option value="linear">Linear probing (open addressing)</option>
+                  <option value="overflow">Chaining / Overflow area</option>
+                </select>
+              </div>
+              <button type="button" class="btn btn--small" onclick="insertHashKey()">Hash &amp; store (Key MOD 8)</button>
+              <button type="button" class="btn btn--subtle btn--small" onclick="resetHashTable()">Reset slots</button>
+            </div>
+            <p class="prose" id="c5-trace" style="font-size: 0.96rem;"></p>
+            <div class="hash-slots" id="c5-slots"></div>
+          </div>
+        </div>
+
+        <div class="step-band">
+          <h3 class="step-heading"><span class="step-pill">Step 3</span> Check your skill</h3>
+          <div class="quiz-stack">
+            <div class="question-box" id="qbox-c5q1">
+              <p class="question-prompt">1. Outline the steps used to find a record with key <code>K</code> in a random file.</p>
+              <div class="options-list">
+                <label class="option-label"><input type="radio" name="c5q1" value="a"> Start at record 1 and read every record sequentially until key <code>K</code> is found</label>
+                <label class="option-label"><input type="radio" name="c5q1" value="b"> Apply the hashing algorithm to <code>K</code> to calculate the address, seek directly to that address, read the record, and handle collisions if the key does not match</label>
+                <label class="option-label"><input type="radio" name="c5q1" value="c"> Sort the entire file alphabetically first, then perform a binary search</label>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn--small" onclick="checkMcq(5, 'c5q1')">Check answer</button>
+              </div>
+              <div class="feedback-panel" id="fb-c5q1"></div>
+            </div>
+
+            <div class="question-box" id="qbox-c5q2">
+              <p class="question-prompt">2. In random file pseudocode, which two statements move to position <code>Slot</code> in <code>"Clients.dat"</code> and read the record into variable <code>ClientName</code>?</p>
+              <div class="options-list">
+                <label class="option-label"><input type="radio" name="c5q2" value="a"> <code>SEEK "Clients.dat", Slot</code> followed by <code>GETRECORD "Clients.dat", ClientName</code></label>
+                <label class="option-label"><input type="radio" name="c5q2" value="b"> <code>READFILE "Clients.dat", Slot</code> followed by <code>INPUT ClientName</code></label>
+                <label class="option-label"><input type="radio" name="c5q2" value="c"> <code>OPENFILE "Clients.dat" FOR READ</code> followed by <code>GETRECORD Slot</code></label>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn--small" onclick="checkMcq(5, 'c5q2')">Check answer</button>
+              </div>
+              <div class="feedback-panel" id="fb-c5q2"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chunk-footer-nav">
+          <button type="button" class="btn btn--subtle btn--small" onclick="jumpToChunk(4)">Previous: Chunk 4</button>
+          <button type="button" class="btn btn--secondary btn--small" onclick="jumpToChunk(6)">Next: Chunk 6 (TCP/IP &amp; Packet Switching)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHUNK 6 ==================== -->
+    <section class="chunk-card" id="chunk-6" data-chunk="6" aria-labelledby="chunk-6-title">
+      <div class="chunk-header">
+        <div class="chunk-header-main">
+          <div class="chunk-meta-row">
+            <span class="kicker">Chunk 6 of 9 &middot; Theme B</span>
+            <span class="chip" data-status="info">~4 mins</span>
+            <span class="chip" id="status-chip-6">Not started</span>
+          </div>
+          <h2 class="section-title" id="chunk-6-title">TCP/IP layers and packet switching</h2>
+        </div>
+        <div class="chunk-header-actions">
+          <button type="button" class="btn btn--subtle btn--small" onclick="toggleChunkCollapse(6)" id="collapse-btn-6">Collapse</button>
+        </div>
+      </div>
+
+      <div class="chunk-body">
+        <div class="step-band lab-container">
+          <h3 class="step-heading"><span class="step-pill">Step 1</span> Core rule</h3>
+          <div class="split-grid">
+            <div class="status-card" data-status="info">
+              <p class="subhead">Application vs Transport Layer</p>
+              <ul class="prose-list">
+                <li><strong>Application Layer:</strong> Closest to the user; provides network services to software and formats/encodes data using protocols such as HTTP, SMTP, FTP, and DNS.</li>
+                <li><strong>Transport Layer:</strong> Splits data into numbered segments/packets, attaches <strong>port numbers</strong> to identify the application, manages acknowledgements, error-checking/retransmission, and flow control.</li>
+              </ul>
+            </div>
+            <div class="status-card" data-status="info">
+              <p class="subhead">Packet switching in 4 beats</p>
+              <ol class="prose-list">
+                <li>Message is split into fixed-size packets (each with Header, Payload, Trailer).</li>
+                <li>Each packet is routed independently across routers based on live traffic.</li>
+                <li>Packets can take different paths and arrive out of order.</li>
+                <li>Destination reassembles them via sequence numbers and requests resends if corrupted.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-band lab-container">
+          <h3 class="step-heading"><span class="step-pill">Step 2</span> Step through a packet-switched transmission</h3>
+          <div class="lab-panel">
+            <div class="btn-row">
+              <button type="button" class="btn btn--small" onclick="setPacketStep(1)">1. Application encodes</button>
+              <button type="button" class="btn btn--small" onclick="setPacketStep(2)">2. Transport splits &amp; numbers</button>
+              <button type="button" class="btn btn--small" onclick="setPacketStep(3)">3. Dynamic router paths</button>
+              <button type="button" class="btn btn--small" onclick="setPacketStep(4)">4. Destination reassembles</button>
+            </div>
+            <div class="diagram-box" style="min-height: 200px;">
+              <svg class="diagram-svg" id="c6-svg" viewBox="0 0 600 190" role="img" aria-label="Packet switching network path diagram"></svg>
+            </div>
+            <div class="status-card" data-status="info">
+              <p class="prose" id="c6-caption"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-band">
+          <h3 class="step-heading"><span class="step-pill">Step 3</span> Check your skill</h3>
+          <div class="quiz-stack">
+            <div class="question-box" id="qbox-c6q1">
+              <p class="question-prompt">1. A browser requests a web page, and the data is split into chunks tagged with sequence numbers and port 443. Which two layers handled those jobs?</p>
+              <div class="options-list">
+                <label class="option-label"><input type="radio" name="c6q1" value="a"> Application Layer handles the HTTPS request; Transport Layer adds sequence numbers and port 443</label>
+                <label class="option-label"><input type="radio" name="c6q1" value="b"> Transport Layer encodes HTML; Link Layer adds port 443</label>
+                <label class="option-label"><input type="radio" name="c6q1" value="c"> Internet Layer handles HTTPS; Application Layer handles sequence numbers</label>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn--small" onclick="checkMcq(6, 'c6q1')">Check answer</button>
+              </div>
+              <div class="feedback-panel" id="fb-c6q1"></div>
+            </div>
+
+            <div class="question-box" id="qbox-c6q2">
+              <p class="question-prompt">2. During packet switching, Packet 3 arrives at the destination before Packet 1. Why does this happen, and how does the receiver cope?</p>
+              <div class="options-list">
+                <label class="option-label"><input type="radio" name="c6q2" value="a"> All packets wait on the same wire until Packet 1 is sent again</label>
+                <label class="option-label"><input type="radio" name="c6q2" value="b"> Routers sent Packet 3 along a less congested route; the receiver uses sequence numbers in the header to reorder the packets</label>
+                <label class="option-label"><input type="radio" name="c6q2" value="c"> The Application Layer deletes Packet 3 and asks the router to restart</label>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn--small" onclick="checkMcq(6, 'c6q2')">Check answer</button>
+              </div>
+              <div class="feedback-panel" id="fb-c6q2"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chunk-footer-nav">
+          <button type="button" class="btn btn--subtle btn--small" onclick="jumpToChunk(5)">Previous: Chunk 5</button>
+          <button type="button" class="btn btn--secondary btn--small" onclick="jumpToChunk(7)">Next: Chunk 7 (Scheduling)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHUNK 7 ==================== -->
+    <section class="chunk-card" id="chunk-7" data-chunk="7" aria-labelledby="chunk-7-title">
+      <div class="chunk-header">
+        <div class="chunk-header-main">
+          <div class="chunk-meta-row">
+            <span class="kicker">Chunk 7 of 9 &middot; Theme C</span>
+            <span class="chip" data-status="info">~4 mins</span>
+            <span class="chip" id="status-chip-7">Not started</span>
+          </div>
+          <h2 class="section-title" id="chunk-7-title">Multi-tasking and Shortest Remaining Time scheduling</h2>
+        </div>
+        <div class="chunk-header-actions">
+          <button type="button" class="btn btn--subtle btn--small" onclick="toggleChunkCollapse(7)" id="collapse-btn-7">Collapse</button>
+        </div>
+      </div>
+
+      <div class="chunk-body">
+        <div class="step-band lab-container">
+          <h3 class="step-heading"><span class="step-pill">Step 1</span> Core rule</h3>
+          <div class="split-grid">
+            <div class="status-card" data-status="info">
+              <p class="subhead">Multi-tasking</p>
+              <p class="prose">
+                <strong>Multi-tasking</strong> allows several processes to appear to run simultaneously by switching the CPU rapidly between them using time slices/interrupts. It maximises CPU utilisation (especially during slow I/O waits) and keeps interactive apps responsive.
+              </p>
+            </div>
+            <div class="status-card" data-status="info">
+              <p class="subhead">Shortest Remaining Time (SRT)</p>
+              <p class="prose">
+                A <strong>pre-emptive</strong> scheduling routine that always runs the ready process with the smallest remaining CPU time. If a shorter process arrives, it pre-empts the current one. <strong>Benefit:</strong> minimises average waiting time and speeds up short jobs.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-band lab-container">
+          <h3 class="step-heading"><span class="step-pill">Step 2</span> Step through Shortest Remaining Time</h3>
+          <div class="lab-panel">
+            <p class="prose">Watch how SRT switches CPU control across ticks <code>t = 0</code> to <code>t = 11</code> for three processes: <strong>P1</strong> (arrives t=0, needs 6 ticks), <strong>P2</strong> (arrives t=2, needs 2 ticks), <strong>P3</strong> (arrives t=3, needs 4 ticks).</p>
+            <div class="btn-row">
+              <button type="button" class="btn btn--small" onclick="stepSrt(-1)">Previous tick</button>
+              <button type="button" class="btn btn--small" onclick="stepSrt(1)">Next tick</button>
+              <button type="button" class="btn btn--subtle btn--small" onclick="setSrtTick(11)">Show full timeline</button>
+              <button type="button" class="btn btn--subtle btn--small" onclick="setSrtTick(0)">Reset to t = 0</button>
+            </div>
+
+            <div class="gantt-row" id="c7-gantt" aria-label="Shortest Remaining Time Gantt timeline"></div>
+            <div class="status-card" data-status="info">
+              <p class="kicker" id="c7-tick-label">Tick t = 0</p>
+              <p class="prose" id="c7-tick-desc"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-band">
+          <h3 class="step-heading"><span class="step-pill">Step 3</span> Check your skill</h3>
+          <div class="quiz-stack">
+            <div class="question-box" id="qbox-c7q1">
+              <p class="question-prompt">1. Process A has 5 ms remaining on the CPU when Process B arrives requiring 3 ms in total. Under Shortest Remaining Time scheduling, what happens next?</p>
+              <div class="options-list">
+                <label class="option-label"><input type="radio" name="c7q1" value="a"> Process A finishes all 5 ms before Process B starts</label>
+                <label class="option-label"><input type="radio" name="c7q1" value="b"> Process A is pre-empted back to the ready queue and Process B runs immediately because 3 ms &lt; 5 ms</label>
+                <label class="option-label"><input type="radio" name="c7q1" value="c"> Both processes are terminated due to a scheduling clash</label>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn--small" onclick="checkMcq(7, 'c7q1')">Check answer</button>
+              </div>
+              <div class="feedback-panel" id="fb-c7q1"></div>
+            </div>
+
+            <div class="question-box" id="qbox-c7q2">
+              <p class="question-prompt">2. What is the main benefit of Shortest Remaining Time scheduling, and one risk to watch for?</p>
+              <div class="options-list">
+                <label class="option-label"><input type="radio" name="c7q2" value="a"> Benefit: minimises average waiting time for processes; Risk: long processes can suffer starvation if short jobs keep arriving</label>
+                <label class="option-label"><input type="radio" name="c7q2" value="b"> Benefit: zero context switches; Risk: short jobs never run</label>
+                <label class="option-label"><input type="radio" name="c7q2" value="c"> Benefit: guarantees equal CPU time slices; Risk: increases RAM usage</label>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn--small" onclick="checkMcq(7, 'c7q2')">Check answer</button>
+              </div>
+              <div class="feedback-panel" id="fb-c7q2"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chunk-footer-nav">
+          <button type="button" class="btn btn--subtle btn--small" onclick="jumpToChunk(6)">Previous: Chunk 6</button>
+          <button type="button" class="btn btn--secondary btn--small" onclick="jumpToChunk(8)">Next: Chunk 8 (Segmentation &amp; Thrashing)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHUNK 8 ==================== -->
+    <section class="chunk-card" id="chunk-8" data-chunk="8" aria-labelledby="chunk-8-title">
+      <div class="chunk-header">
+        <div class="chunk-header-main">
+          <div class="chunk-meta-row">
+            <span class="kicker">Chunk 8 of 9 &middot; Theme C</span>
+            <span class="chip" data-status="info">~4 mins</span>
+            <span class="chip" id="status-chip-8">Not started</span>
+          </div>
+          <h2 class="section-title" id="chunk-8-title">Memory management: segmentation and disk thrashing</h2>
+        </div>
+        <div class="chunk-header-actions">
+          <button type="button" class="btn btn--subtle btn--small" onclick="toggleChunkCollapse(8)" id="collapse-btn-8">Collapse</button>
+        </div>
+      </div>
+
+      <div class="chunk-body">
+        <div class="step-band lab-container">
+          <h3 class="step-heading"><span class="step-pill">Step 1</span> Core rule</h3>
+          <div class="split-grid">
+            <div class="status-card" data-status="info">
+              <p class="subhead">Segmentation</p>
+              <p class="prose">
+                <strong>Segmentation</strong> splits a program into <strong>variable-sized logical units</strong> (code, subroutines, stack, data). A <strong>Segment Table</strong> stores each segment's physical <strong>Base</strong> address and <strong>Limit (size)</strong>, allowing non-contiguous storage, protection, and bounds checking.
+              </p>
+            </div>
+            <div class="status-card" data-status="info">
+              <p class="subhead">Disk thrashing</p>
+              <p class="prose">
+                <strong>Disk thrashing</strong> happens in virtual memory when RAM is too full for the active pages. The OS spends more time <strong>swapping pages between RAM and disk</strong> than executing instructions, causing severe slowdown.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-band lab-container">
+          <h3 class="step-heading"><span class="step-pill">Step 2</span> Segment translator &amp; thrashing gauge</h3>
+          <div class="lab-panel">
+            <div class="split-grid">
+              <div class="quiz-stack">
+                <p class="field-label">Part A: Logical to physical segment lookup</p>
+                <div class="data-table-wrap">
+                  <table class="data-table">
+                    <thead><tr><th>Seg ID</th><th>Role</th><th>Base (RAM)</th><th>Limit (Size)</th></tr></thead>
+                    <tbody>
+                      <tr><td>0</td><td>Main Code</td><td>2000</td><td>400</td></tr>
+                      <tr><td>1</td><td>Subroutines</td><td>4500</td><td>250</td></tr>
+                      <tr><td>2</td><td>Data Array</td><td>7100</td><td>600</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="control-row">
+                  <div class="field-group" style="width: 155px;">
+                    <label class="field-label" for="c8-seg">Segment ID</label>
+                    <select class="select" id="c8-seg" onchange="translateSegment()">
+                      <option value="0">0 (Main Code)</option>
+                      <option value="1">1 (Subroutines)</option>
+                      <option value="2">2 (Data Array)</option>
+                    </select>
+                  </div>
+                  <div class="field-group" style="width: 150px;">
+                    <label class="field-label" for="c8-off">Offset (bytes)</label>
+                    <input type="number" class="input input--mono" id="c8-off" value="120" min="0" max="900" oninput="translateSegment()">
+                  </div>
+                </div>
+                <div class="status-card" id="c8-seg-result" data-status="ok">
+                  <p class="prose" id="c8-seg-msg"></p>
+                </div>
+              </div>
+
+              <div class="quiz-stack">
+                <p class="field-label">Part B: Active pages vs available RAM frames</p>
+                <div class="field-group">
+                  <label class="field-label" for="c8-load-slider">Active working-set pages required by open apps: <span id="c8-load-val">6</span> pages (RAM holds 8)</label>
+                  <input type="range" id="c8-load-slider" min="2" max="16" value="6" oninput="updateThrashGauge(this.value)">
+                </div>
+                <div class="status-card" id="c8-thrash-card" data-status="ok">
+                  <p class="kicker" id="c8-thrash-status">Healthy memory balance</p>
+                  <p class="prose" id="c8-thrash-desc"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-band">
+          <h3 class="step-heading"><span class="step-pill">Step 3</span> Check your skill</h3>
+          <div class="quiz-stack">
+            <div class="question-box" id="qbox-c8q1">
+              <p class="question-prompt">1. How does segmentation differ from paging in memory management?</p>
+              <div class="options-list">
+                <label class="option-label"><input type="radio" name="c8q1" value="a"> Segmentation divides memory into fixed-size 4 KB physical blocks, while paging uses variable logical blocks</label>
+                <label class="option-label"><input type="radio" name="c8q1" value="b"> Segmentation divides a program into variable-sized logical blocks (e.g. code, stack, data) mapped via a segment table</label>
+                <label class="option-label"><input type="radio" name="c8q1" value="c"> Segmentation only stores programs on the hard disk</label>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn--small" onclick="checkMcq(8, 'c8q1')">Check answer</button>
+              </div>
+              <div class="feedback-panel" id="fb-c8q1"></div>
+            </div>
+
+            <div class="question-box" id="qbox-c8q2">
+              <p class="question-prompt">2. Why does opening too many heavy programs at once cause disk thrashing?</p>
+              <div class="options-list">
+                <label class="option-label"><input type="radio" name="c8q2" value="a"> The CPU clock speed drops to zero</label>
+                <label class="option-label"><input type="radio" name="c8q2" value="b"> Active pages exceed physical RAM, forcing constant page swapping between RAM and disk instead of executing instructions</label>
+                <label class="option-label"><input type="radio" name="c8q2" value="c"> The Segment Table runs out of integer indices</label>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn--small" onclick="checkMcq(8, 'c8q2')">Check answer</button>
+              </div>
+              <div class="feedback-panel" id="fb-c8q2"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chunk-footer-nav">
+          <button type="button" class="btn btn--subtle btn--small" onclick="jumpToChunk(7)">Previous: Chunk 7</button>
+          <button type="button" class="btn btn--secondary btn--small" onclick="jumpToChunk(9)">Next: Chunk 9 (RISC &amp; Virtual Machines)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHUNK 9 ==================== -->
+    <section class="chunk-card" id="chunk-9" data-chunk="9" aria-labelledby="chunk-9-title">
+      <div class="chunk-header">
+        <div class="chunk-header-main">
+          <div class="chunk-meta-row">
+            <span class="kicker">Chunk 9 of 9 &middot; Theme C</span>
+            <span class="chip" data-status="info">~4 mins</span>
+            <span class="chip" id="status-chip-9">Not started</span>
+          </div>
+          <h2 class="section-title" id="chunk-9-title">RISC processor features and virtual machines</h2>
+        </div>
+        <div class="chunk-header-actions">
+          <button type="button" class="btn btn--subtle btn--small" onclick="toggleChunkCollapse(9)" id="collapse-btn-9">Collapse</button>
+        </div>
+      </div>
+
+      <div class="chunk-body">
+        <div class="step-band lab-container">
+          <h3 class="step-heading"><span class="step-pill">Step 1</span> Core rule</h3>
+          <div class="split-grid">
+            <div class="status-card" data-status="info">
+              <p class="subhead">RISC processor features</p>
+              <ul class="prose-list">
+                <li>Small, simple set of <strong>fixed-length instructions</strong>.</li>
+                <li>Most instructions execute in a <strong>single clock cycle</strong>.</li>
+                <li><strong>Load/Store architecture</strong> (only LOAD/STORE access memory).</li>
+                <li><strong>Large set of general-purpose registers</strong> &amp; hardwired control unit.</li>
+                <li>Uniform timing enables efficient <strong>pipelining</strong>.</li>
+              </ul>
+            </div>
+            <div class="status-card" data-status="info">
+              <p class="subhead">Virtual machine (VM) trade-offs</p>
+              <ul class="prose-list">
+                <li><strong>Benefits:</strong> Run different/legacy OSes on one host; <strong>sandboxing/isolation</strong> for testing untrusted software; hardware independence and snapshots.</li>
+                <li><strong>Limitations:</strong> <strong>Performance overhead</strong> from emulating hardware; consumes host RAM/CPU; extra OS licensing and setup complexity.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-band lab-container">
+          <h3 class="step-heading"><span class="step-pill">Step 2</span> RISC vs CISC &amp; VM scenario explorer</h3>
+          <div class="lab-panel">
+            <p class="field-label">Select a scenario to inspect the architectural reason behind it</p>
+            <div class="btn-row">
+              <button type="button" class="btn btn--subtle btn--small" onclick="showArchScenario('pipeline')">Why RISC pipelines smoothly</button>
+              <button type="button" class="btn btn--subtle btn--small" onclick="showArchScenario('registers')">Why RISC has many registers</button>
+              <button type="button" class="btn btn--subtle btn--small" onclick="showArchScenario('sandbox')">VM for malware testing</button>
+              <button type="button" class="btn btn--subtle btn--small" onclick="showArchScenario('overhead')">VM for 3D gaming?</button>
+            </div>
+            <div class="status-card" id="c9-arch-card" data-status="info">
+              <p class="subhead" id="c9-arch-title">Select a scenario above</p>
+              <p class="prose" id="c9-arch-body">Click any button to compare how RISC processor design or virtual machine emulation behaves in practice.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-band">
+          <h3 class="step-heading"><span class="step-pill">Step 3</span> Check your skill</h3>
+          <div class="quiz-stack">
+            <div class="question-box" id="qbox-c9q1">
+              <p class="question-prompt">1. Which combination accurately lists three features of a RISC processor?</p>
+              <div class="options-list">
+                <label class="option-label"><input type="radio" name="c9q1" value="a"> Variable-length instructions, microprogrammed control unit, arithmetic directly on memory</label>
+                <label class="option-label"><input type="radio" name="c9q1" value="b"> Fixed-length instructions, single-cycle execution, load/store memory access with many registers</label>
+                <label class="option-label"><input type="radio" name="c9q1" value="c"> Hundreds of complex instructions, tiny register file, no pipelining</label>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn--small" onclick="checkMcq(9, 'c9q1')">Check answer</button>
+              </div>
+              <div class="feedback-panel" id="fb-c9q1"></div>
+            </div>
+
+            <div class="question-box" id="qbox-c9q2">
+              <p class="question-prompt">2. A security researcher runs suspicious code inside a Virtual Machine, while a studio complains the VM renders video much slower than bare metal. Which benefit and limitation explain this?</p>
+              <div class="options-list">
+                <label class="option-label"><input type="radio" name="c9q2" value="a"> Benefit: hardware isolation (sandboxing) protects the host; Limitation: emulation adds CPU/RAM overhead</label>
+                <label class="option-label"><input type="radio" name="c9q2" value="b"> Benefit: faster direct GPU access; Limitation: cannot run Linux on Windows</label>
+                <label class="option-label"><input type="radio" name="c9q2" value="c"> Benefit: eliminates all RAM usage; Limitation: disables networking</label>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn--small" onclick="checkMcq(9, 'c9q2')">Check answer</button>
+              </div>
+              <div class="feedback-panel" id="fb-c9q2"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chunk-footer-nav">
+          <button type="button" class="btn btn--subtle btn--small" onclick="jumpToChunk(8)">Previous: Chunk 8</button>
+          <button type="button" class="btn btn--small" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">Back to progress summary</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer class="page-footer">
+    <span>Year 13 Computer Science &middot; Paper 1 Skills &amp; Knowledge Revision</span>
+    <span>All practice problems use original examples for skill transfer; progress saves automatically in this workspace.</span>
+  </footer>
+
+</main>
+</div>
+
+<api-shim></api-shim>
+<script>
+// ==================== STATE & PERSISTENCE ====================
+const TOTAL_CHUNKS = 9;
+const CHUNK_QUESTIONS = {
+  1: ['c1q1', 'c1q2'],
+  2: ['c2q1', 'c2q2'],
+  3: ['c3q1', 'c3q2'],
+  4: ['c4q1', 'c4q2'],
+  5: ['c5q1', 'c5q2'],
+  6: ['c6q1', 'c6q2'],
+  7: ['c7q1', 'c7q2'],
+  8: ['c8q1', 'c8q2'],
+  9: ['c9q1', 'c9q2']
+};
+
+const CHUNK_TITLES = {
+  1: `User-Defined Data Types`,
+  2: `Binary Floating-Point & Normalisation`,
+  3: `Sum-of-Products & Karnaugh Maps`,
+  4: `Binary Trees & Recursion`,
+  5: `Random Files & Hashing`,
+  6: `TCP/IP Layers & Packet Switching`,
+  7: `Multi-Tasking & SRT Scheduling`,
+  8: `Segmentation & Disk Thrashing`,
+  9: `RISC & Virtual Machines`
+};
+
+let appState = {
+  answers: {},       // questionId -> { correct: boolean, choice: string }
+  collapsed: {},     // chunkNum -> boolean
+  focusMode: false,
+  activeChunk: 1,
+  relaxedReading: false
+};
+
+async function saveState() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+      await window.notebookAppApi.setAppState(appState);
+    }
+  } catch (e) {
+    // Graceful no-op outside host
+  }
+}
+
+async function initApp() {
+  // Initialize interactive labs first
+  updateChunk1Lab();
+  loadChunk2Preset();
+  loadKmapPreset([0, 1, 0, 1, 1, 1, 0, 1]);
+  resetBst();
+  resetHashTable();
+  setPacketStep(1);
+  setSrtTick(11);
+  translateSegment();
+  updateThrashGauge(6);
+  showArchScenario('pipeline');
+
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === 'object') {
+        appState = {
+          answers: saved.answers || {},
+          collapsed: saved.collapsed || {},
+          focusMode: Boolean(saved.focusMode),
+          activeChunk: saved.activeChunk || 1,
+          relaxedReading: Boolean(saved.relaxedReading)
+        };
+      }
+    }
+  } catch (e) {
+    // Continue with default state
+  }
+
+  restoreUIFromState();
+  updateProgressSummary();
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+function restoreUIFromState() {
+  if (appState.relaxedReading) {
+    document.body.classList.add('relaxed-reading');
+    const spBtn = document.getElementById('btn-spacing-mode');
+    if (spBtn) spBtn.textContent = `Extra line spacing: On`;
+  }
+
+  for (let c = 1; c <= TOTAL_CHUNKS; c++) {
+    const card = document.getElementById(`chunk-${c}`);
+    const colBtn = document.getElementById(`collapse-btn-${c}`);
+    if (card && appState.collapsed[c]) {
+      card.classList.add('is-collapsed');
+      if (colBtn) colBtn.textContent = `Expand`;
+    }
+  }
+
+  Object.keys(appState.answers).forEach((qid) => {
+    const rec = appState.answers[qid];
+    if (!rec) return;
+    const radio = document.querySelector(`input[name="${qid}"][value="${rec.choice}"]`);
+    if (radio) radio.checked = true;
+    const txt = document.getElementById(`input-${qid}`);
+    if (txt && rec.choice) txt.value = rec.choice;
+    const fb = document.getElementById(`fb-${qid}`);
+    const qbox = document.getElementById(`qbox-${qid}`);
+    if (fb && qbox && rec.feedback) {
+      fb.classList.add('is-visible');
+      fb.dataset.status = rec.correct ? 'ok' : 'watch';
+      qbox.dataset.state = rec.correct ? 'correct' : 'try';
+      fb.innerHTML = `<p class="feedback-title">${rec.correct ? `Correct` : `Try again`}</p><p class="feedback-body">${rec.feedback}</p>`;
+    }
+  });
+
+  applyFocusModeView();
+}
+
+// ==================== PROGRESS & NAVIGATION ====================
+function getChunkStatus(chunkNum) {
+  const qs = CHUNK_QUESTIONS[chunkNum] || [];
+  let correctCount = 0;
+  let attemptedCount = 0;
+  qs.forEach((qid) => {
+    if (appState.answers[qid]) {
+      attemptedCount++;
+      if (appState.answers[qid].correct) correctCount++;
+    }
+  });
+  if (qs.length > 0 && correctCount === qs.length) return 'ok';
+  if (attemptedCount > 0) return 'watch';
+  return 'none';
+}
+
+function updateProgressSummary() {
+  let mastered = 0;
+  let totalCorrect = 0;
+  let totalQuestions = 0;
+
+  for (let c = 1; c <= TOTAL_CHUNKS; c++) {
+    const qs = CHUNK_QUESTIONS[c] || [];
+    totalQuestions += qs.length;
+    qs.forEach((qid) => {
+      if (appState.answers[qid] && appState.answers[qid].correct) totalCorrect++;
+    });
+
+    const status = getChunkStatus(c);
+    const chip = document.getElementById(`status-chip-${c}`);
+    const dot = document.getElementById(`dot-${c}`);
+    const fStatus = document.getElementById(`chunk-footer-status-${c}`);
+
+    if (status === 'ok') {
+      mastered++;
+      if (chip) { chip.textContent = `Mastered`; chip.dataset.status = 'ok'; }
+      if (dot) { dot.dataset.status = 'ok'; dot.title = `Mastered`; }
+      if (fStatus) { fStatus.textContent = `Chunk mastered`; fStatus.dataset.status = 'ok'; }
+    } else if (status === 'watch') {
+      if (chip) { chip.textContent = `In progress`; chip.dataset.status = 'watch'; }
+      if (dot) { dot.dataset.status = 'watch'; dot.title = `In progress`; }
+      if (fStatus) { fStatus.textContent = `Keep going — one more check left`; fStatus.dataset.status = 'watch'; }
+    } else {
+      if (chip) { chip.textContent = `Not started`; chip.dataset.status = ''; }
+      if (dot) { dot.dataset.status = ''; dot.title = `Not started`; }
+      if (fStatus) { fStatus.textContent = `Complete both checks to master this chunk`; fStatus.dataset.status = ''; }
+    }
+  }
+
+  const mEl = document.getElementById('metric-mastered');
+  const mCap = document.getElementById('metric-mastered-caption');
+  const qEl = document.getElementById('metric-questions');
+  if (mEl) mEl.textContent = `${mastered} / ${TOTAL_CHUNKS}`;
+  if (qEl) qEl.textContent = `${totalCorrect} / ${totalQuestions}`;
+  if (mCap) {
+    if (mastered === 0) mCap.textContent = `Start with any chunk below`;
+    else if (mastered < 7) mCap.textContent = `${TOTAL_CHUNKS - mastered} chunks remaining`;
+    else if (mastered < 9) mCap.textContent = `Inside target readiness band`;
+    else mCap.textContent = `All 9 skill chunks mastered`;
+  }
+
+  // Update readiness meter SVG
+  const ratio = mastered / TOTAL_CHUNKS;
+  const barWidth = Math.round(ratio * 600);
+  const barFill = document.getElementById('readiness-bar-fill');
+  const marker = document.getElementById('readiness-marker');
+  const rChip = document.getElementById('readiness-chip');
+
+  if (barFill) {
+    barFill.setAttribute('width', String(barWidth));
+    barFill.setAttribute('fill', mastered >= 7 ? 'var(--tertiary)' : 'var(--primary)');
+  }
+  if (marker) {
+    const cx = Math.max(8, Math.min(592, barWidth));
+    marker.setAttribute('cx', String(cx));
+    marker.setAttribute('fill', mastered >= 7 ? 'var(--tertiary)' : 'var(--primary)');
+  }
+  if (rChip) {
+    if (mastered === 0) {
+      rChip.textContent = `Getting started`;
+      rChip.dataset.status = 'info';
+    } else if (mastered < 7) {
+      rChip.textContent = `Building skills (${mastered}/9)`;
+      rChip.dataset.status = 'info';
+    } else {
+      rChip.textContent = `In target zone (${mastered}/9)`;
+      rChip.dataset.status = 'ok';
+    }
+  }
+}
+
+function jumpToChunk(num) {
+  appState.activeChunk = num;
+  appState.collapsed[num] = false;
+  const card = document.getElementById(`chunk-${num}`);
+  const colBtn = document.getElementById(`collapse-btn-${num}`);
+  if (card) card.classList.remove('is-collapsed');
+  if (colBtn) colBtn.textContent = `Collapse`;
+
+  applyFocusModeView();
+  saveState();
+
+  if (card) {
+    card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
+function toggleFocusMode() {
+  appState.focusMode = !appState.focusMode;
+  applyFocusModeView();
+  saveState();
+}
+
+function applyFocusModeView() {
+  const btn = document.getElementById('btn-focus-mode');
+  if (btn) {
+    btn.textContent = appState.focusMode
+      ? `Focus mode: Chunk ${appState.activeChunk} only`
+      : `Focus mode: Show all chunks`;
+  }
+
+  for (let c = 1; c <= TOTAL_CHUNKS; c++) {
+    const card = document.getElementById(`chunk-${c}`);
+    const navBtn = document.querySelector(`.chunk-nav-btn[data-jump="${c}"]`);
+    if (card) {
+      if (appState.focusMode && c !== appState.activeChunk) {
+        card.classList.add('is-hidden-focus');
+      } else {
+        card.classList.remove('is-hidden-focus');
+      }
+    }
+    if (navBtn) {
+      if (c === appState.activeChunk) navBtn.setAttribute('aria-current', 'step');
+      else navBtn.removeAttribute('aria-current');
+    }
+  }
+}
+
+function toggleChunkCollapse(num) {
+  const card = document.getElementById(`chunk-${num}`);
+  const btn = document.getElementById(`collapse-btn-${num}`);
+  if (!card) return;
+  const nowCollapsed = !card.classList.contains('is-collapsed');
+  card.classList.toggle('is-collapsed', nowCollapsed);
+  appState.collapsed[num] = nowCollapsed;
+  if (btn) btn.textContent = nowCollapsed ? `Expand` : `Collapse`;
+  saveState();
+}
+
+function collapseMasteredChunks() {
+  for (let c = 1; c <= TOTAL_CHUNKS; c++) {
+    if (getChunkStatus(c) === 'ok') {
+      const card = document.getElementById(`chunk-${c}`);
+      const btn = document.getElementById(`collapse-btn-${c}`);
+      if (card) card.classList.add('is-collapsed');
+      if (btn) btn.textContent = `Expand`;
+      appState.collapsed[c] = true;
+    }
+  }
+  saveState();
+}
+
+function toggleRelaxedReading() {
+  appState.relaxedReading = !appState.relaxedReading;
+  document.body.classList.toggle('relaxed-reading', appState.relaxedReading);
+  const btn = document.getElementById('btn-spacing-mode');
+  if (btn) btn.textContent = appState.relaxedReading ? `Extra line spacing: On` : `Extra line spacing: Off`;
+  saveState();
+}
+
+function resetAllProgress(btn) {
+  if (btn.dataset.armed !== 'true') {
+    btn.dataset.armed = 'true';
+    btn.textContent = `Click again to confirm reset`;
+    return;
+  }
+  btn.dataset.armed = 'false';
+  btn.textContent = `Reset progress`;
+
+  appState = {
+    answers: {},
+    collapsed: {},
+    focusMode: false,
+    activeChunk: 1,
+    relaxedReading: appState.relaxedReading
+  };
+
+  document.querySelectorAll('input[type="radio"]').forEach((r) => { r.checked = false; });
+  document.querySelectorAll('.question-box input[type="text"]').forEach((t) => { t.value = ''; });
+  document.querySelectorAll('.feedback-panel').forEach((fb) => {
+    fb.classList.remove('is-visible');
+    fb.innerHTML = '';
+  });
+  document.querySelectorAll('.question-box').forEach((qb) => { qb.dataset.state = ''; });
+
+  for (let c = 1; c <= TOTAL_CHUNKS; c++) {
+    const card = document.getElementById(`chunk-${c}`);
+    const colBtn = document.getElementById(`collapse-btn-${c}`);
+    if (card) card.classList.remove('is-collapsed');
+    if (colBtn) colBtn.textContent = `Collapse`;
+  }
+
+  applyFocusModeView();
+  updateProgressSummary();
+  saveState();
+}
+
+function exportProgressReport() {
+  const lines = [
+    `Year 13 Computer Science - Paper 1 Revision Summary`,
+    `====================================================`,
+    ``
+  ];
+  let masteredCount = 0;
+  for (let c = 1; c <= TOTAL_CHUNKS; c++) {
+    const st = getChunkStatus(c);
+    if (st === 'ok') masteredCount++;
+    const label = st === 'ok' ? `Mastered` : (st === 'watch' ? `In progress` : `Not started`);
+    lines.push(`Chunk ${c}: ${CHUNK_TITLES[c]} -- [${label}]`);
+  }
+  lines.push(``);
+  lines.push(`Total mastered: ${masteredCount} / ${TOTAL_CHUNKS}`);
+  const content = lines.join('\n');
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+    window.notebookAppApi.triggerFileDownload({
+      content: content,
+      contentType: 'text/plain',
+      encoding: 'UTF-8',
+      filename: 'y13-paper1-revision-summary.txt'
+    });
+  }
+}
+
+// ==================== SELF-TEST CHECKERS ====================
+const QUIZ_BANK = {
+  c1q1: {
+    correct: 'b',
+    okMsg: `Correct: enumerated values are unquoted identifiers inside parentheses after TYPE Name = (...).`,
+    retryMsg: `Check the syntax carefully: TYPE defines the new data type (not DECLARE), and enumerated identifiers do not have quotation marks around them.`
+  },
+  c1q2: {
+    correct: 'b',
+    okMsg: `Spot on: phone numbers are identifiers, not quantities. Storing them as INTEGER drops the leading 0 and wastes formatting.`,
+    retryMsg: `Think about what happens to 07700900412 if treated as a mathematical number: the leading zero disappears.`
+  },
+  c2q1: {
+    accepted: [`0110100000 111101`, `0.110100000 111101`],
+    okMsg: `Exactly right: shifting the point 3 places right gives 0.110100000, and exponent -3 in 6-bit two's complement is 111101.`,
+    retryMsg: `Hint: shift the binary point 3 places right so the mantissa starts 0.110100000. A shift right of 3 makes the exponent -3 (6-bit two's complement: 111101).`
+  },
+  c2q2: {
+    correct: 'a',
+    okMsg: `Spot on! +11.25 is 01011.01, two's complement is 10100.11, and shifting 4 places left gives 1.010011000 with exponent +4 (000100).`,
+    retryMsg: `Work through the 4 steps: +11.25 = 01011.01. Two's complement = 10100.11. It already starts 10..., so move the point 4 places left to sit after the sign bit (E = +4 = 000100).`
+  },
+  c3q1: {
+    correct: 'a',
+    okMsg: `Correct: Gray code guarantees each neighbouring cell changes only a single variable, which is why grouping eliminates that variable.`,
+    retryMsg: `Think about what happens between 01 and 10 in normal binary: two bits change at once, so you could not safely eliminate just one variable.`
+  },
+  c3q2: {
+    accepted: [`C'`, `NOT C`, `~C`, `!C`],
+    okMsg: `Spot on! Across all four cells, A changes (0 and 1) and B changes (0 and 1), while C stays 0 in every cell, leaving NOT C.`,
+    retryMsg: `Check each variable across the 4 cells: A takes 0 and 1 (drops), B takes 0 and 1 (drops), and C stays 0 in both 00 and 10. That leaves NOT C.`
+  },
+  c4q1: {
+    correct: 'b',
+    okMsg: `Correct: 19 < 28 so go left to 14; then 19 > 14 so attach index 3 to the right pointer of 14.`,
+    retryMsg: `Trace from the root: compare 19 with 28 (smaller, go left to 14). Then compare 19 with 14 (larger, go right).`
+  },
+  c4q2: {
+    correct: 'a',
+    okMsg: `Spot on: without a base case, recursion overflows the call stack. Linked lists, stacks, queues, and graphs all have recursive definitions.`,
+    retryMsg: `Recall the definition of recursion: a subroutine calling itself needs a stopping rule (base case) and a smaller sub-problem call (general case).`
+  },
+  c5q1: {
+    correct: 'b',
+    okMsg: `Correct: hashing calculates the address directly in O(1) time, then verifies the key and resolves any collision.`,
+    retryMsg: `Remember why random files exist: you jump directly to the hashed disk address instead of scanning from the start.`
+  },
+  c5q2: {
+    correct: 'a',
+    okMsg: `Spot on: random files must be opened FOR RANDOM, then SEEK positions the file pointer before GETRECORD reads into the variable.`,
+    retryMsg: `Check the random-access keywords: SEEK moves to the record address and GETRECORD loads that record into your variable.`
+  },
+  c6q1: {
+    correct: 'a',
+    okMsg: `Correct: Application Layer speaks HTTPS for the browser, while Transport Layer handles end-to-end segmentation, ports, and sequence numbers.`,
+    retryMsg: `Match the jobs: web formatting (HTTPS) belongs to Application; ports and segment sequence numbers belong to Transport.`
+  },
+  c6q2: {
+    correct: 'b',
+    okMsg: `Spot on: independent dynamic routing improves resilience and avoids congestion, while sequence numbers enable accurate reassembly.`,
+    retryMsg: `Remember each packet is routed independently based on live network conditions, and every header carries a sequence number.`
+  },
+  c7q1: {
+    correct: 'b',
+    okMsg: `Correct: SRT is pre-emptive, so whenever a newly arrived job has less remaining time than the running job, the OS switches to the shorter job.`,
+    retryMsg: `Check whether SRT is pre-emptive or non-pre-emptive: it pre-empts whenever a shorter remaining time becomes ready.`
+  },
+  c7q2: {
+    correct: 'a',
+    okMsg: `Spot on: clearing short jobs fast cuts overall waiting times, though long jobs may wait indefinitely without ageing.`,
+    retryMsg: `Think about who waits least under SRT (short tasks finish fast, lowering average wait) and who keeps getting pushed back (long tasks).`
+  },
+  c8q1: {
+    correct: 'b',
+    okMsg: `Correct: segments match logical program boundaries and vary in size, whereas pages are fixed-size physical blocks.`,
+    retryMsg: `Remember: Paging = fixed-size physical pages; Segmentation = variable-size logical program sections.`
+  },
+  c8q2: {
+    correct: 'b',
+    okMsg: `Spot on: continuous paging in and out of slow secondary storage starves the CPU of useful work.`,
+    retryMsg: `Focus on what happens when RAM cannot hold all currently needed pages: the OS swaps pages endlessly to and from disk.`
+  },
+  c9q1: {
+    correct: 'b',
+    okMsg: `Correct: simple fixed-length instructions, single-cycle execution, load/store access, and many registers are classic RISC traits.`,
+    retryMsg: `Contrast RISC (Reduced) with CISC (Complex): RISC keeps instructions fixed-length and uniform so they pipeline cleanly.`
+  },
+  c9q2: {
+    correct: 'a',
+    okMsg: `Spot on: VMs isolate guest faults/malware from the host, at the cost of translation overhead and shared host hardware.`,
+    retryMsg: `Match the two clues: malware safety comes from sandboxing isolation; slower rendering comes from emulation overhead.`
+  }
+};
+
+function checkMcq(chunkNum, qid) {
+  const item = QUIZ_BANK[qid];
+  const selected = document.querySelector(`input[name="${qid}"]:checked`);
+  const fb = document.getElementById(`fb-${qid}`);
+  const qbox = document.getElementById(`qbox-${qid}`);
+  if (!item || !fb || !qbox) return;
+
+  if (!selected) {
+    fb.classList.add('is-visible');
+    fb.dataset.status = 'info';
+    fb.innerHTML = `<p class="feedback-title">Select an option first</p><p class="feedback-body">Choose one of the options above, then click Check answer.</p>`;
+    return;
+  }
+
+  const isCorrect = selected.value === item.correct;
+  const feedbackText = isCorrect ? item.okMsg : item.retryMsg;
+
+  appState.answers[qid] = {
+    correct: isCorrect,
+    choice: selected.value,
+    feedback: feedbackText
+  };
+
+  fb.classList.add('is-visible');
+  fb.dataset.status = isCorrect ? 'ok' : 'watch';
+  qbox.dataset.state = isCorrect ? 'correct' : 'try';
+  fb.innerHTML = `<p class="feedback-title">${isCorrect ? `Correct` : `Not quite — have another go`}</p><p class="feedback-body">${feedbackText}</p>`;
+
+  updateProgressSummary();
+  saveState();
+}
+
+function checkTextMatch(chunkNum, qid) {
+  const item = QUIZ_BANK[qid];
+  const inp = document.getElementById(`input-${qid}`);
+  const fb = document.getElementById(`fb-${qid}`);
+  const qbox = document.getElementById(`qbox-${qid}`);
+  if (!item || !inp || !fb || !qbox) return;
+
+  const raw = inp.value.trim();
+  if (!raw) {
+    fb.classList.add('is-visible');
+    fb.dataset.status = 'info';
+    fb.innerHTML = `<p class="feedback-title">Enter an answer first</p><p class="feedback-body">Type your answer in the box above, then click Check answer.</p>`;
+    return;
+  }
+
+  const norm = raw.toUpperCase().replace(/\s+/g, ' ');
+  const isCorrect = item.accepted.some((acc) => acc.toUpperCase() === norm);
+  const feedbackText = isCorrect ? item.okMsg : item.retryMsg;
+
+  appState.answers[qid] = {
+    correct: isCorrect,
+    choice: raw,
+    feedback: feedbackText
+  };
+
+  fb.classList.add('is-visible');
+  fb.dataset.status = isCorrect ? 'ok' : 'watch';
+  qbox.dataset.state = isCorrect ? 'correct' : 'try';
+  fb.innerHTML = `<p class="feedback-title">${isCorrect ? `Correct` : `Not quite — check the hint`}</p><p class="feedback-body">${feedbackText}</p>`;
+
+  updateProgressSummary();
+  saveState();
+}
+
+// ==================== CHUNK 1 LAB: DATA TYPES ====================
+function updateChunk1Lab() {
+  const isbnEl = document.getElementById('c1-isbn');
+  const genreEl = document.getElementById('c1-genre');
+  const fineEl = document.getElementById('c1-fine');
+  const dueEl = document.getElementById('c1-due');
+  const pre = document.getElementById('c1-preview');
+  const box = document.getElementById('c1-lab-feedback');
+  const msg = document.getElementById('c1-lab-msg');
+  if (!isbnEl || !genreEl || !fineEl || !dueEl || !pre || !box || !msg) return;
+
+  const isbn = isbnEl.value;
+  const genre = genreEl.value;
+  const fine = fineEl.value;
+  const due = dueEl.value;
+
+  pre.textContent =
+`TYPE Category = (Fiction, Science, History, Art)
+
+TYPE BookLoan
+    DECLARE ISBN : ${isbn}
+    DECLARE BookCategory : ${genre}
+    DECLARE DailyFine : ${fine}
+    DECLARE DueDate : ${due}
+ENDTYPE`;
+
+  const issues = [];
+  if (isbn !== 'STRING') issues.push(`ISBN contains hyphens and leading digits, so it needs STRING.`);
+  if (genre !== 'Category') issues.push(`BookCategory has 4 fixed options, so reuse your Category enum.`);
+  if (fine !== 'REAL') issues.push(`DailyFine holds decimals like 0.25, so it needs REAL.`);
+  if (due !== 'DATE') issues.push(`DueDate stores a calendar date, so DATE is most appropriate.`);
+
+  if (issues.length === 0) {
+    box.dataset.status = 'ok';
+    msg.textContent = `Every field uses the strongest data type! Notice how BookCategory reuses the enumerated type Category directly.`;
+  } else {
+    box.dataset.status = 'watch';
+    msg.textContent = issues.join(' ');
+  }
+}
+
+// ==================== CHUNK 2 LAB: FLOATING-POINT ====================
+const C2_PRESETS = {
+  pos_small: { bits: `0000101100`, pointPos: 1, exp: 0, label: `+0.000101100` },
+  neg_int:   { bits: `1001010100`, pointPos: 5, exp: 0, label: `-13.375` },
+  pos_large: { bits: `0100111010`, pointPos: 6, exp: 0, label: `+19.625` },
+  neg_small: { bits: `1111010000`, pointPos: 1, exp: 0, label: `-0.09375` }
+};
+
+let c2State = { bits: `0000101100`, pointPos: 1, exp: 0 };
+
+function loadChunk2Preset() {
+  const sel = document.getElementById('c2-preset');
+  const key = sel ? sel.value : 'pos_small';
+  const p = C2_PRESETS[key] || C2_PRESETS.pos_small;
+  c2State = { bits: p.bits, pointPos: p.pointPos, exp: p.exp };
+  renderChunk2Lab();
+}
+
+function stepChunk2Shift(dir) {
+  // dir = -1 shifts binary point LEFT (exp + 1)
+  // dir = +1 shifts binary point RIGHT (exp - 1)
+  if (dir === -1) {
+    c2State.exp += 1;
+    if (c2State.pointPos > 1) {
+      c2State.pointPos -= 1;
+    } else {
+      // Shift digits right behind point (sign-extend)
+      const sign = c2State.bits[0];
+      c2State.bits = sign + c2State.bits.slice(0, 9);
+    }
+  } else if (dir === 1) {
+    c2State.exp -= 1;
+    if (c2State.pointPos < 9) {
+      // Shift digits left across point when at pointPos=1
+      if (c2State.pointPos === 1) {
+        c2State.bits = c2State.bits.slice(1) + '0';
+      } else {
+        c2State.pointPos += 1;
+      }
+    }
+  }
+  renderChunk2Lab();
+}
+
+function toTwosComp6(n) {
+  let v = ((n % 64) + 64) % 64;
+  return v.toString(2).padStart(6, '0');
+}
+
+function renderChunk2Lab() {
+  const mWrap = document.getElementById('c2-mantissa-bits');
+  const eWrap = document.getElementById('c2-exponent-bits');
+  const readout = document.getElementById('c2-readout');
+  const regBox = document.getElementById('c2-register-box');
+  if (!mWrap || !eWrap || !readout || !regBox) return;
+
+  mWrap.innerHTML = '';
+  for (let i = 0; i < 10; i++) {
+    if (i === c2State.pointPos) {
+      const pt = document.createElement('span');
+      pt.className = 'bit-point';
+      pt.textContent = '.';
+      mWrap.appendChild(pt);
+    }
+    const cell = document.createElement('span');
+    cell.className = i === 0 ? 'bit-cell bit-cell--sign' : 'bit-cell';
+    cell.textContent = c2State.bits[i];
+    mWrap.appendChild(cell);
+  }
+
+  const expStr = toTwosComp6(c2State.exp);
+  eWrap.innerHTML = '';
+  for (let i = 0; i < 6; i++) {
+    const cell = document.createElement('span');
+    cell.className = i === 0 ? 'bit-cell bit-cell--sign' : 'bit-cell';
+    cell.textContent = expStr[i];
+    eWrap.appendChild(cell);
+  }
+
+  const b0 = c2State.bits[0];
+  const b1 = c2State.bits[1];
+  const isNormalised = (c2State.pointPos === 1) && ((b0 === '0' && b1 === '1') || (b0 === '1' && b1 === '0'));
+
+  if (isNormalised) {
+    regBox.dataset.status = 'ok';
+    readout.innerHTML = `<strong>Normalised!</strong> Binary point sits right after the sign bit, and the first two bits are <code>${b0}.${b1}</code>. Exponent = <code>${c2State.exp >= 0 ? '+' + c2State.exp : c2State.exp}</code> (<code>${expStr}</code>).`;
+  } else {
+    regBox.dataset.status = 'watch';
+    const target = b0 === '0' ? `0.1...` : `1.0...`;
+    readout.innerHTML = `<strong>Not yet normalised:</strong> Point is at position ${c2State.pointPos} and first two bits are <code>${b0}${b1}</code>. Shift the binary point until it sits right after bit 0 and starts <code>${target}</code>. Current Exponent = <code>${c2State.exp}</code>.`;
+  }
+}
+
+// ==================== CHUNK 3 LAB: K-MAP ====================
+// Minterms array of length 8: index = A*4 + B*2 + C
+let kmapVals = [0, 1, 0, 1, 1, 1, 0, 1];
+
+function loadKmapPreset(arr) {
+  kmapVals = arr.slice();
+  renderKmap();
+}
+
+function toggleKmapCell(idx) {
+  kmapVals[idx] = kmapVals[idx] === 1 ? 0 : 1;
+  renderKmap();
+}
+
+function renderKmap() {
+  for (let i = 0; i < 8; i++) {
+    const btn = document.getElementById(`km-${i}`);
+    if (!btn) continue;
+    btn.textContent = String(kmapVals[i]);
+    btn.dataset.val = String(kmapVals[i]);
+    btn.classList.remove('in-loop-1', 'in-loop-2');
+  }
+
+  const unEl = document.getElementById('kmap-unsimplified');
+  const simEl = document.getElementById('kmap-simplified');
+  const expEl = document.getElementById('kmap-explanation');
+  if (!unEl || !simEl || !expEl) return;
+
+  const mintermNames = [
+    `A'B'C'`, `A'B'C`, `A'BC'`, `A'BC`,
+    `AB'C'`, `AB'C`, `ABC'`, `ABC`
+  ];
+  const activeTerms = [];
+  for (let i = 0; i < 8; i++) {
+    if (kmapVals[i] === 1) activeTerms.push(mintermNames[i]);
+  }
+  unEl.textContent = activeTerms.length ? `Z = ${activeTerms.join(' + ')}` : `Z = 0`;
+
+  // Exact minimal SOP solver for 3 variables via candidate prime implicants
+  const ones = new Set();
+  for (let i = 0; i < 8; i++) if (kmapVals[i] === 1) ones.add(i);
+
+  if (ones.size === 0) {
+    simEl.textContent = `Z = 0`;
+    expEl.textContent = `No cells contain a 1, so the output is always 0.`;
+    return;
+  }
+  if (ones.size === 8) {
+    simEl.textContent = `Z = 1`;
+    expEl.textContent = `All 8 cells are 1, forming one full group of 8 where every variable cancels out.`;
+    for (let i = 0; i < 8; i++) document.getElementById(`km-${i}`)?.classList.add('in-loop-1');
+    return;
+  }
+
+  const candidates = [
+    // Groups of 4
+    { cells: [0,1,2,3], term: `A'`, size: 4 },
+    { cells: [4,5,6,7], term: `A`, size: 4 },
+    { cells: [0,1,4,5], term: `B'`, size: 4 },
+    { cells: [2,3,6,7], term: `B`, size: 4 },
+    { cells: [1,3,5,7], term: `C`, size: 4 },
+    { cells: [0,2,4,6], term: `C'`, size: 4 },
+    // Groups of 2
+    { cells: [0,1], term: `A'B'`, size: 2 },
+    { cells: [1,3], term: `A'C`, size: 2 },
+    { cells: [3,2], term: `A'B`, size: 2 },
+    { cells: [0,2], term: `A'C'`, size: 2 },
+    { cells: [4,5], term: `AB'`, size: 2 },
+    { cells: [5,7], term: `AC`, size: 2 },
+    { cells: [7,6], term: `AB`, size: 2 },
+    { cells: [4,6], term: `AC'`, size: 2 },
+    { cells: [0,4], term: `B'C'`, size: 2 },
+    { cells: [1,5], term: `B'C`, size: 2 },
+    { cells: [3,7], term: `BC`, size: 2 },
+    { cells: [2,6], term: `BC'`, size: 2 },
+    // Groups of 1
+    { cells: [0], term: `A'B'C'`, size: 1 },
+    { cells: [1], term: `A'B'C`, size: 1 },
+    { cells: [2], term: `A'BC'`, size: 1 },
+    { cells: [3], term: `A'BC`, size: 1 },
+    { cells: [4], term: `AB'C'`, size: 1 },
+    { cells: [5], term: `AB'C`, size: 1 },
+    { cells: [6], term: `ABC'`, size: 1 },
+    { cells: [7], term: `ABC`, size: 1 }
+  ];
+
+  const valid = candidates.filter((c) => c.cells.every((x) => ones.has(x)));
+  // Greedy cover preferring largest valid prime implicants covering uncovered cells
+  const uncovered = new Set(ones);
+  const chosen = [];
+  while (uncovered.size > 0) {
+    let best = null;
+    let bestScore = -1;
+    valid.forEach((cand) => {
+      let coversNew = 0;
+      cand.cells.forEach((x) => { if (uncovered.has(x)) coversNew++; });
+      const score = coversNew * 10 + cand.size;
+      if (coversNew > 0 && score > bestScore) {
+        bestScore = score;
+        best = cand;
+      }
+    });
+    if (!best) break;
+    chosen.push(best);
+    best.cells.forEach((x) => uncovered.delete(x));
+  }
+
+  chosen.slice(0, 2).forEach((grp, idx) => {
+    const cls = idx === 0 ? 'in-loop-1' : 'in-loop-2';
+    grp.cells.forEach((cellId) => {
+      document.getElementById(`km-${cellId}`)?.classList.add(cls);
+    });
+  });
+
+  simEl.textContent = `Z = ${chosen.map((g) => g.term).join(' + ')}`;
+  expEl.textContent = `Formed ${chosen.length} optimal group${chosen.length === 1 ? '' : 's'} (sizes: ${chosen.map((g) => g.size).join(', ')}). Larger loops drop more changing variables.`;
+}
+
+// ==================== CHUNK 4 LAB: BST ====================
+let bstNodes = [];
+const BST_DEMO_SEQ = [19, 35, 9, 45];
+let bstDemoIdx = 0;
+
+function resetBst() {
+  bstNodes = [];
+  bstDemoIdx = 0;
+  insertBstValue(28, false);
+  insertBstValue(14, false);
+  insertBstValue(42, false);
+  const trace = document.getElementById('c4-trace');
+  if (trace) trace.textContent = `Tree seeded with 28, 14, 42. Insert a number or click Step next demo value.`;
+  renderBst();
+}
+
+function insertBstInput() {
+  const inp = document.getElementById('c4-val');
+  if (!inp) return;
+  const val = parseInt(inp.value, 10);
+  if (isNaN(val)) return;
+  insertBstValue(val, true);
+  renderBst();
+}
+
+function stepPresetBst() {
+  if (bstDemoIdx >= BST_DEMO_SEQ.length) {
+    resetBst();
+    return;
+  }
+  const val = BST_DEMO_SEQ[bstDemoIdx++];
+  insertBstValue(val, true);
+  renderBst();
+}
+
+function insertBstValue(val, showTrace) {
+  const traceEl = document.getElementById('c4-trace');
+  if (bstNodes.length >= 9) {
+    if (traceEl) traceEl.textContent = `Demo tree is full (9 nodes) to keep the diagram clear. Click Reset tree to try new values.`;
+    return;
+  }
+  if (bstNodes.some((n) => n.data === val)) {
+    if (traceEl) traceEl.textContent = `${val} is already in the tree — try a distinct integer.`;
+    return;
+  }
+
+  const newIndex = bstNodes.length;
+  if (newIndex === 0) {
+    bstNodes.push({ data: val, left: -1, right: -1, depth: 0, x: 210, y: 34 });
+    return;
+  }
+
+  let cur = 0;
+  const path = [];
+  let minX = 20, maxX = 400;
+  while (true) {
+    const node = bstNodes[cur];
+    path.push(node.data);
+    if (val < node.data) {
+      maxX = node.x;
+      if (node.left === -1) {
+        node.left = newIndex;
+        const depth = node.depth + 1;
+        bstNodes.push({ data: val, left: -1, right: -1, depth: depth, x: Math.round((minX + maxX) / 2), y: 34 + depth * 54 });
+        if (showTrace && traceEl) traceEl.textContent = `Inserted ${val} at index ${newIndex}: compared ${path.join(' -> ')}, placed on LEFT pointer of ${node.data}.`;
+        break;
+      }
+      cur = node.left;
+    } else {
+      minX = node.x;
+      if (node.right === -1) {
+        node.right = newIndex;
+        const depth = node.depth + 1;
+        bstNodes.push({ data: val, left: -1, right: -1, depth: depth, x: Math.round((minX + maxX) / 2), y: 34 + depth * 54 });
+        if (showTrace && traceEl) traceEl.textContent = `Inserted ${val} at index ${newIndex}: compared ${path.join(' -> ')}, placed on RIGHT pointer of ${node.data}.`;
+        break;
+      }
+      cur = node.right;
+    }
+  }
+}
+
+function renderBst() {
+  const svg = document.getElementById('c4-svg');
+  const tbody = document.getElementById('c4-table-body');
+  if (!svg || !tbody) return;
+
+  let lines = '';
+  let circles = '';
+  bstNodes.forEach((n, idx) => {
+    if (n.left !== -1 && bstNodes[n.left]) {
+      const ch = bstNodes[n.left];
+      lines += `<line x1="${n.x}" y1="${n.y}" x2="${ch.x}" y2="${ch.y}" stroke="var(--outline)" stroke-width="2" />`;
+    }
+    if (n.right !== -1 && bstNodes[n.right]) {
+      const ch = bstNodes[n.right];
+      lines += `<line x1="${n.x}" y1="${n.y}" x2="${ch.x}" y2="${ch.y}" stroke="var(--outline)" stroke-width="2" />`;
+    }
+    const isLatest = idx === bstNodes.length - 1;
+    const fill = isLatest ? 'var(--primary)' : 'var(--primary-container)';
+    const textCol = isLatest ? 'var(--on-primary)' : 'var(--on-primary-container)';
+    circles += `<circle cx="${n.x}" cy="${n.y}" r="18" fill="${fill}" stroke="var(--primary)" stroke-width="2" />`;
+    circles += `<text x="${n.x}" y="${n.y + 5}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="${textCol}">${n.data}</text>`;
+  });
+  svg.innerHTML = lines + circles;
+
+  tbody.innerHTML = bstNodes.map((n, idx) =>
+    `<tr><td>${idx}</td><td>${n.left}</td><td><strong>${n.data}</strong></td><td>${n.right}</td></tr>`
+  ).join('');
+}
+
+// ==================== CHUNK 5 LAB: HASHING ====================
+let hashEntries = [];
+
+function resetHashTable() {
+  hashEntries = [312, 415];
+  const tr = document.getElementById('c5-trace');
+  if (tr) tr.textContent = `Seeded with keys 312 (312 MOD 8 = 0) and 415 (415 MOD 8 = 7). Try inserting 320 or 408 to trigger a collision!`;
+  renderHashTable();
+}
+
+function insertHashKey() {
+  const inp = document.getElementById('c5-key');
+  const tr = document.getElementById('c5-trace');
+  if (!inp) return;
+  const k = parseInt(inp.value, 10);
+  if (isNaN(k) || k < 0) return;
+  if (hashEntries.includes(k)) {
+    if (tr) tr.textContent = `Key ${k} is already stored.`;
+    return;
+  }
+  if (hashEntries.length >= 8) {
+    if (tr) tr.textContent = `All 8 home slots are full. Click Reset slots to try again.`;
+    return;
+  }
+  hashEntries.push(k);
+  const home = k % 8;
+  if (tr) tr.textContent = `Key ${k} hashes to ${k} MOD 8 = slot ${home}.`;
+  renderHashTable();
+}
+
+function renderHashTable() {
+  const wrap = document.getElementById('c5-slots');
+  const modeEl = document.getElementById('c5-mode');
+  if (!wrap || !modeEl) return;
+  const mode = modeEl.value;
+
+  const slots = Array.from({ length: 8 }, () => ({ items: [], collided: false }));
+
+  if (mode === 'linear') {
+    hashEntries.forEach((k) => {
+      let idx = k % 8;
+      let steps = 0;
+      while (slots[idx].items.length > 0 && steps < 8) {
+        slots[idx].collided = true;
+        idx = (idx + 1) % 8;
+        steps++;
+      }
+      if (steps > 0) slots[idx].collided = true;
+      slots[idx].items.push(k);
+    });
+  } else {
+    hashEntries.forEach((k) => {
+      const idx = k % 8;
+      if (slots[idx].items.length > 0) slots[idx].collided = true;
+      slots[idx].items.push(k);
+    });
+  }
+
+  wrap.innerHTML = slots.map((s, idx) => {
+    const cls = s.collided ? 'hash-slot is-collision' : (s.items.length ? 'hash-slot is-filled' : 'hash-slot');
+    const txt = s.items.length ? s.items.join(' -> ') : 'Empty';
+    const note = s.collided ? (mode === 'linear' ? 'Probed / Collision' : 'Overflow chain') : (s.items.length ? 'Home slot' : 'Free');
+    return `<div class="${cls}"><span class="kicker">Slot ${idx}</span><span class="mono" style="background:transparent;padding:0;">${txt}</span><span style="font-size:0.8rem;color:var(--on-surface-variant);">${note}</span></div>`;
+  }).join('');
+}
+
+// ==================== CHUNK 6 LAB: PACKET SWITCHING ====================
+function setPacketStep(step) {
+  const svg = document.getElementById('c6-svg');
+  const cap = document.getElementById('c6-caption');
+  if (!svg || !cap) return;
+
+  const captions = {
+    1: `Step 1 (Application Layer): The email/web application encodes "SEND_FILE" using an Application protocol (e.g. HTTP or SMTP).`,
+    2: `Step 2 (Transport Layer): Data is broken into numbered packets (P1, P2, P3) with source/destination port numbers and sequence numbers.`,
+    3: `Step 3 (Dynamic Routing): Routers send P1 via the upper link, while congestion forces P2 and P3 onto the lower path — P3 arrives before P1!`,
+    4: `Step 4 (Reassembly): The destination Transport Layer verifies checksums and uses sequence numbers to reorder P1, P2, P3 back into the original message.`
+  };
+  cap.textContent = captions[step] || captions[1];
+
+  const baseNodes = `
+    <rect x="18" y="65" width="90" height="58" rx="10" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+    <text x="63" y="92" text-anchor="middle" font-family="Figtree,sans-serif" font-size="13" font-weight="700" fill="var(--on-primary-container)">Sender</text>
+    <text x="63" y="109" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="var(--on-primary-container)">Port 443</text>
+
+    <line x1="108" y1="84" x2="215" y2="42" stroke="var(--outline-variant)" stroke-width="2"/>
+    <line x1="108" y1="104" x2="215" y2="144" stroke="var(--outline-variant)" stroke-width="2"/>
+    <line x1="255" y1="42" x2="365" y2="42" stroke="var(--outline-variant)" stroke-width="2"/>
+    <line x1="255" y1="144" x2="365" y2="144" stroke="var(--outline-variant)" stroke-width="2"/>
+    <line x1="405" y1="42" x2="492" y2="84" stroke="var(--outline-variant)" stroke-width="2"/>
+    <line x1="405" y1="144" x2="492" y2="104" stroke="var(--outline-variant)" stroke-width="2"/>
+
+    <circle cx="235" cy="42" r="20" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+    <text x="235" y="46" text-anchor="middle" font-family="Figtree,sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">R1</text>
+    <circle cx="385" cy="42" r="20" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+    <text x="385" y="46" text-anchor="middle" font-family="Figtree,sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">R2</text>
+    <circle cx="235" cy="144" r="20" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+    <text x="235" y="148" text-anchor="middle" font-family="Figtree,sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">R3</text>
+    <circle cx="385" cy="144" r="20" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+    <text x="385" y="148" text-anchor="middle" font-family="Figtree,sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">R4</text>
+
+    <rect x="492" y="65" width="90" height="58" rx="10" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+    <text x="537" y="92" text-anchor="middle" font-family="Figtree,sans-serif" font-size="13" font-weight="700" fill="var(--on-primary-container)">Receiver</text>
+    <text x="537" y="109" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="var(--on-primary-container)">Seq Check</text>
+  `;
+
+  let overlay = '';
+  if (step === 1) {
+    overlay = `<rect x="20" y="16" width="120" height="28" rx="6" fill="var(--primary)"/><text x="80" y="34" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" font-weight="600" fill="var(--on-primary)">HTTP Data Ready</text>`;
+  } else if (step === 2) {
+    overlay = `
+      <rect x="118" y="62" width="38" height="22" rx="4" fill="var(--primary)"/><text x="137" y="77" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="var(--on-primary)">P1</text>
+      <rect x="118" y="88" width="38" height="22" rx="4" fill="var(--tertiary)"/><text x="137" y="103" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="var(--on-primary)">P2</text>
+      <rect x="118" y="114" width="38" height="22" rx="4" fill="var(--data-4)"/><text x="137" y="129" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="var(--on-primary)">P3</text>
+    `;
+  } else if (step === 3) {
+    overlay = `
+      <line x1="108" y1="84" x2="215" y2="42" stroke="var(--primary)" stroke-width="3"/>
+      <line x1="255" y1="42" x2="365" y2="42" stroke="var(--primary)" stroke-width="3"/>
+      <line x1="108" y1="104" x2="215" y2="144" stroke="var(--tertiary)" stroke-width="3"/>
+      <line x1="255" y1="144" x2="365" y2="144" stroke="var(--tertiary)" stroke-width="3"/>
+      <line x1="405" y1="144" x2="492" y2="104" stroke="var(--tertiary)" stroke-width="3"/>
+      <rect x="290" y="12" width="40" height="22" rx="4" fill="var(--primary)"/><text x="310" y="27" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="var(--on-primary)">P1</text>
+      <rect x="290" y="154" width="40" height="22" rx="4" fill="var(--tertiary)"/><text x="310" y="169" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="var(--on-primary)">P2</text>
+      <rect x="430" y="132" width="40" height="22" rx="4" fill="var(--data-4)"/><text x="450" y="147" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="var(--on-primary)">P3</text>
+    `;
+  } else {
+    overlay = `
+      <rect x="442" y="14" width="142" height="30" rx="6" fill="var(--tertiary)"/>
+      <text x="513" y="33" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" font-weight="600" fill="var(--on-primary)">Ordered: P1 + P2 + P3</text>
+    `;
+  }
+  svg.innerHTML = baseNodes + overlay;
+}
+
+// ==================== CHUNK 7 LAB: SRT SCHEDULING ====================
+// Timeline for P1(arr 0, burst 6), P2(arr 2, burst 2), P3(arr 3, burst 4)
+const SRT_TRACE = [
+  { proc: 'P1', msg: `t=0: Only P1 (rem 6) is ready -> P1 runs.` },
+  { proc: 'P1', msg: `t=1: P1 continues (rem 5).` },
+  { proc: 'P2', msg: `t=2: P2 arrives needing 2! Since 2 < P1's remaining 4, P1 is PRE-EMPTED and P2 runs.` },
+  { proc: 'P2', msg: `t=3: P3 arrives needing 4. P2 has 1 left (1 < 4), so P2 finishes.` },
+  { proc: 'P1', msg: `t=4: P2 finished. Ready: P1 (rem 4) and P3 (rem 4). Tie breaks to P1.` },
+  { proc: 'P1', msg: `t=5: P1 continues (rem 3 < P3's 4).` },
+  { proc: 'P1', msg: `t=6: P1 continues (rem 2).` },
+  { proc: 'P1', msg: `t=7: P1 finishes its final tick.` },
+  { proc: 'P3', msg: `t=8: P3 (rem 4) now starts running.` },
+  { proc: 'P3', msg: `t=9: P3 continues (rem 3).` },
+  { proc: 'P3', msg: `t=10: P3 continues (rem 2).` },
+  { proc: 'P3', msg: `t=11: P3 finishes! Notice P2 finished at t=4 with 0 wait time.` }
+];
+let currentSrtTick = 11;
+
+function stepSrt(delta) {
+  setSrtTick(Math.max(0, Math.min(11, currentSrtTick + delta)));
+}
+
+function setSrtTick(t) {
+  currentSrtTick = t;
+  const gantt = document.getElementById('c7-gantt');
+  const lbl = document.getElementById('c7-tick-label');
+  const desc = document.getElementById('c7-tick-desc');
+  if (!gantt || !lbl || !desc) return;
+
+  gantt.innerHTML = SRT_TRACE.map((item, idx) => {
+    const shown = idx <= currentSrtTick;
+    const cls = idx === currentSrtTick ? 'gantt-slot is-current' : 'gantt-slot';
+    const attr = shown ? `data-proc="${item.proc}"` : '';
+    return `<div class="${cls}" ${attr}><span>${shown ? item.proc : '--'}</span><span style="font-size:0.68rem;opacity:0.75;">t${idx}</span></div>`;
+  }).join('');
+
+  lbl.textContent = `Tick t = ${currentSrtTick}`;
+  desc.textContent = SRT_TRACE[currentSrtTick].msg;
+}
+
+// ==================== CHUNK 8 LAB: SEGMENTATION & THRASHING ====================
+const SEG_TABLE = {
+  0: { name: 'Main Code', base: 2000, limit: 400 },
+  1: { name: 'Subroutines', base: 4500, limit: 250 },
+  2: { name: 'Data Array', base: 7100, limit: 600 }
+};
+
+function translateSegment() {
+  const segEl = document.getElementById('c8-seg');
+  const offEl = document.getElementById('c8-off');
+  const box = document.getElementById('c8-seg-result');
+  const msg = document.getElementById('c8-seg-msg');
+  if (!segEl || !offEl || !box || !msg) return;
+
+  const seg = SEG_TABLE[segEl.value];
+  const off = parseInt(offEl.value, 10);
+  if (isNaN(off) || off < 0) {
+    box.dataset.status = 'alert';
+    msg.textContent = `Enter a non-negative offset.`;
+    return;
+  }
+  if (off >= seg.limit) {
+    box.dataset.status = 'alert';
+    msg.innerHTML = `<strong>Bounds error (Segmentation fault):</strong> Offset <code>${off}</code> &ge; Segment Limit <code>${seg.limit}</code>. The OS blocks access to protect neighbouring RAM.`;
+  } else {
+    box.dataset.status = 'ok';
+    msg.innerHTML = `<strong>Valid address:</strong> Physical RAM = Base <code>${seg.base}</code> + Offset <code>${off}</code> = <code>${seg.base + off}</code>.`;
+  }
+}
+
+function updateThrashGauge(val) {
+  const pages = parseInt(val, 10);
+  const valEl = document.getElementById('c8-load-val');
+  const card = document.getElementById('c8-thrash-card');
+  const st = document.getElementById('c8-thrash-status');
+  const desc = document.getElementById('c8-thrash-desc');
+  if (!valEl || !card || !st || !desc) return;
+
+  valEl.textContent = String(pages);
+  if (pages <= 7) {
+    card.dataset.status = 'ok';
+    st.textContent = `Healthy memory balance`;
+    desc.textContent = `${pages} active pages fit comfortably inside 8 RAM frames. Almost zero disk swapping needed.`;
+  } else if (pages <= 9) {
+    card.dataset.status = 'watch';
+    st.textContent = `Borderline — occasional page swap`;
+    desc.textContent = `${pages} active pages are near the 8-frame RAM ceiling. Occasional virtual memory paging occurs.`;
+  } else {
+    card.dataset.status = 'alert';
+    st.textContent = `Disk thrashing active`;
+    desc.textContent = `${pages} active pages far exceed 8 RAM frames! The OS spends most of its time swapping pages to and from disk, severely slowing execution.`;
+  }
+}
+
+// ==================== CHUNK 9 LAB: RISC & VM SCENARIOS ====================
+const ARCH_SCENARIOS = {
+  pipeline: {
+    title: `Uniform instruction length enables smooth pipelining`,
+    body: `Because every RISC instruction has the same fixed bit width and almost all complete in 1 clock cycle, the Fetch-Decode-Execute stages stay evenly balanced without stalls.`
+  },
+  registers: {
+    title: `Large register set reduces slow RAM access`,
+    body: `RISC uses a Load/Store model: arithmetic works only on CPU registers. Having many general-purpose registers keeps intermediate values on-chip instead of fetching from RAM.`
+  },
+  sandbox: {
+    title: `Virtual machines isolate untrusted software`,
+    body: `A VM emulates hardware inside a controlled container. If suspicious code crashes or attempts damage inside the guest OS, the host system remains protected.`
+  },
+  overhead: {
+    title: `Emulation introduces CPU and memory overhead`,
+    body: `Running a full guest OS and translating virtual hardware calls consumes host RAM and CPU cycles, so graphics-heavy tasks run noticeably slower than on bare metal.`
+  }
+};
+
+function showArchScenario(key) {
+  const s = ARCH_SCENARIOS[key];
+  const t = document.getElementById('c9-arch-title');
+  const b = document.getElementById('c9-arch-body');
+  if (s && t && b) {
+    t.textContent = s.title;
+    b.textContent = s.body;
+  }
+}
+
+document.addEventListener('DOMContentLoaded', initApp);
+</script>
+</body>
+</html>
